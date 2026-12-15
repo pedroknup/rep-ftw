@@ -24,7 +24,7 @@ img{max-width:100%}
 .beta-kicker{font:500 12px ui-monospace,"SF Mono",SFMono-Regular,"JetBrains Mono",Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#D4FF3A}
 .beta h3{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em}
 .beta-head p{margin:0;font-size:15px;line-height:1.5;color:rgba(245,245,247,0.65)}
-.beta-platform{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.beta-platform{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .beta-platform legend,.beta-field>span{font:500 12px ui-monospace,"SF Mono",SFMono-Regular,"JetBrains Mono",Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,245,247,0.6);margin-bottom:8px;padding:0}
 .beta-field>span em{font-style:normal;text-transform:none;letter-spacing:0;color:rgba(245,245,247,0.45)}
 .beta-platform label{position:relative}
@@ -250,12 +250,13 @@ section{scroll-margin-top:16px}
       <div class="beta-head">
         <span class="beta-kicker">Beta</span>
         <h3>Join the beta</h3>
-        <p>Get Rep on your phone before it hits the stores. We'll invite you through TestFlight or Google Play.</p>
+        <p>Get Rep on your phone before it hits the stores. We'll invite you through TestFlight, Google Play, or both.</p>
       </div>
       <fieldset class="beta-platform">
         <legend>Your phone</legend>
         <label><input type="radio" name="platform" value="ios" checked><span>iPhone</span></label>
         <label><input type="radio" name="platform" value="android"><span>Android</span></label>
+        <label><input type="radio" name="platform" value="both"><span>Both</span></label>
       </fieldset>
       <label class="beta-field">
         <span>Email</span>
@@ -300,6 +301,7 @@ section{scroll-margin-top:16px}
   const hints = {
     ios: 'Use the email on your Apple ID, so the TestFlight invite reaches you.',
     android: 'Use the Gmail address you use on Google Play, so the testing invite reaches you.',
+    both: 'Use your Apple ID email. If your Google Play account uses a different one, add it in the note below.',
   };
   form.addEventListener('change', (e) => {
     if (e.target.name === 'platform') hint.textContent = hints[e.target.value];
@@ -333,7 +335,7 @@ section{scroll-margin-top:16px}
       form.classList.add('done');
       form.innerHTML = '<span class="beta-kicker">You\u2019re on the list</span><h3>Thanks. We\u2019ll be in touch.</h3>' +
         '<p class="beta-status">We\u2019ll email ' + body.email.replace(/[<>&"]/g, '') + ' when your ' +
-        (body.platform === 'ios' ? 'TestFlight' : 'Google Play') + ' invite is ready.</p>';
+        ({ ios: 'TestFlight invite is', android: 'Google Play invite is', both: 'TestFlight and Google Play invites are' })[body.platform] + ' ready.</p>';
     } catch (err) {
       status.classList.add('error');
       status.textContent = err instanceof TypeError ? 'Couldn\u2019t reach the server. Check your connection and try again.' : err.message;
