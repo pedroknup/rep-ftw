@@ -1,14 +1,237 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rep FTW</title><meta name="description" content="Clearly another workout tracking app.">
-<link rel="stylesheet" href="style.css?v=2"></head>
-<body><main>
-<a class="brand" href="./">REP <b>FTW</b></a>
-<h1>Clearly another workout tracking app.</h1>
-<p>Log every set. Beat every PR. Rep FTW is a workout tracker for Android and iPhone.</p>
-<ul>
-<li><a href="privacy.html">Privacy policy</a></li>
-<li><a href="delete-account.html">Delete your account</a></li>
-</ul>
-<footer>Questions? <a href="mailto:phknup@gmail.com">phknup@gmail.com</a></footer>
-</main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rep FTW · Clearly another workout tracking app.</title>
+<meta name="description" content="Log every set. Beat every PR. A workout tracker for iPhone, Apple Watch and Android that gets out of your way so you can lift.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Rep FTW · Clearly another workout tracking app.">
+<meta property="og:description" content="Log every set. Beat every PR. For iPhone, Apple Watch and Android.">
+<meta property="og:image" content="https://pedroknup.github.io/rep-ftw/img/session.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Cpath d='M8 14v4M12.5 10v12M17 12v8M21.5 14v4' stroke='%23D4FF3A' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#000;overflow-x:hidden}
+a{color:#F5F5F7;text-decoration:none}a:hover{color:#fff}
+img{max-width:100%}
+section{scroll-margin-top:16px}
+@media (max-width:640px){
+  header nav a:not(:last-child){display:none}
+  #top{padding-top:32px!important}
+  #top>div:last-child>div{width:min(300px,80vw)!important;margin-bottom:0!important}
+  #top>div:last-child>div:not(:nth-child(2)){display:none}
+  #log>div,#watch>div,#progress>div,#templates>div,#coach>div{padding-top:80px!important;padding-bottom:80px!important}
+  #download>div{padding:96px 24px!important}
+  #download [aria-hidden]{left:auto!important;right:0;top:-70px!important}
+  #watch span[style*="Caveat"]{right:-20px!important}
+  #coach img[src$="coach-applied.png"]{display:none}
+  #coach div:has(>img[src$="coach-applied.png"]){display:none}
+  #coach div:has(>img[src$="coach-prompt.png"]){width:min(280px,78vw)!important}
+}
+</style>
+</head>
+<body>
+<div style="background: #000; color: #F5F5F7; font-family: Inter, -apple-system, system-ui, sans-serif; min-height: 100vh">
+
+<div style="background-color: #000; background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px); background-size: 48px 48px; overflow: hidden">
+<header style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+  <a href="#top" aria-label="Rep FTW home" style="font: 700 22px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.02em">REP <span style="color: #D4FF3A">FTW</span></a>
+  <nav style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font: 500 14px 'JetBrains Mono', monospace">
+    <a href="#log" style="color: rgba(245,245,247,0.7)">Workout</a>
+    <a href="#progress" style="color: rgba(245,245,247,0.7)">Progress</a>
+    <a href="#templates" style="color: rgba(245,245,247,0.7)">Templates</a>
+    <a href="#watch" style="color: rgba(245,245,247,0.7)">Watch</a>
+    <a href="#coach" style="color: rgba(245,245,247,0.7)">Coach</a>
+    <a href="#download" style="background: #D4FF3A; color: #0A0A0A; font: 600 15px Inter, sans-serif; padding: 12px 22px; border-radius: 999px">Get the app</a>
+  </nav>
+</header>
+
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 0; display: flex; flex-direction: column; align-items: center; text-align: center">
+  <p style="margin: 0; font: 400 15px 'JetBrains Mono', monospace; color: rgba(245,245,247,0.6)">Log every set. Beat every PR.</p>
+  <div style="width: 48px; height: 4px; background: #D4FF3A; margin: 28px 0 32px"></div>
+  <h1 style="margin: 0; font-size: clamp(44px, 9vw, 88px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Clearly another<br><span style="color: #D4FF3A">workout tracking app.</span></h1>
+  <p style="margin: 28px 0 0; font-size: 20px; line-height: 1.5; color: rgba(245,245,247,0.65); max-width: 560px">We know. But this one gets out of your way so you can lift. Big numbers, few taps, and no wrestling with tiny input boxes between sets. For iPhone, Apple Watch and Android.</p>
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px">
+    <a href="#download" style="background: #D4FF3A; color: #0A0A0A; font-weight: 700; font-size: 17px; padding: 18px 30px; border-radius: 18px">Start lifting →</a>
+    <a href="#log" style="font-weight: 600; font-size: 17px; padding: 18px 30px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.18)">See how it works</a>
+  </div>
+
+  <div style="display: flex; justify-content: center; align-items: flex-end; gap: 32px; margin-top: 80px; margin-bottom: -140px; flex-wrap: wrap">
+    <div style="width: 270px; border-radius: 44px; border: 9px solid #1C1D21; overflow: hidden; background: #000; margin-bottom: 60px"><img src="img/home.png" alt="Home screen: Ready to lift, next up Pull A" style="display: block; width: 100%; aspect-ratio: 9 / 20"></div>
+    <div style="width: 320px; border-radius: 50px; border: 10px solid #1C1D21; overflow: hidden; background: #000"><img src="img/session.png" alt="Logging a set of Barbell Row: 6 reps at 70 kg" style="display: block; width: 100%; aspect-ratio: 9 / 20"></div>
+    <div style="width: 270px; border-radius: 44px; border: 9px solid #1C1D21; overflow: hidden; background: #000; margin-bottom: 60px"><img src="img/history.png" alt="History of sessions with PR badges" style="display: block; width: 100%; aspect-ratio: 9 / 20"></div>
+  </div>
+</section>
+</div>
+
+<section id="log" style="position: relative; background: #000; border-top: 1px solid rgba(255,255,255,0.07)">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 120px 32px 120px">
+    <h2 style="margin: 0; font-size: clamp(36px, 6vw, 56px); line-height: 1.04; font-weight: 800; letter-spacing: -0.03em">Built for the gym floor.<br><span style="color: #D4FF3A">Not the spreadsheet.</span></h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 56px">
+      <div style="background: #0E0E0F; border: 1px solid rgba(255,255,255,0.07); border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font: 500 13px 'JetBrains Mono', monospace; letter-spacing: 0.08em; color: #D4FF3A">LOG SETS FAST</span>
+        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: rgba(245,245,247,0.7)">Swipe the set card to nudge reps or weight, or use the ± steppers. One tap completes the set and starts your rest timer.</p>
+      </div>
+      <div style="background: #0E0E0F; border: 1px solid rgba(255,255,255,0.07); border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font: 500 13px 'JetBrains Mono', monospace; letter-spacing: 0.08em; color: #D4FF3A">KNOW WHAT TO BEAT</span>
+        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: rgba(245,245,247,0.7)">Your last performance and current PR sit right on the set. No digging through history mid-workout.</p>
+      </div>
+      <div style="background: #0E0E0F; border: 1px solid rgba(255,255,255,0.07); border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font: 500 13px 'JetBrains Mono', monospace; letter-spacing: 0.08em; color: #D4FF3A">WHAT'S NEXT</span>
+        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: rgba(245,245,247,0.7)">Rep follows your split and puts the next workout front and centre. Or start empty and build as you go.</p>
+      </div>
+      <div style="background: #0E0E0F; border: 1px solid rgba(255,255,255,0.07); border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font: 500 13px 'JetBrains Mono', monospace; letter-spacing: 0.08em; color: #D4FF3A">LOCKED PHONE, NO PROBLEM</span>
+        <p style="margin: 0; font-size: 16px; line-height: 1.55; color: rgba(245,245,247,0.7)">Live Activity and Apple Watch on iPhone, an ongoing notification on Android. Rest timer always close.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="watch" style="border-top: 1px solid rgba(255,255,255,0.07)">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 120px 32px">
+    <p style="margin: 0 0 20px; font: 500 14px 'JetBrains Mono', monospace; color: #D4FF3A">On your wrist</p>
+    <h2 style="margin: 0; font-size: clamp(36px, 6vw, 56px); line-height: 1.04; font-weight: 800; letter-spacing: -0.03em">Log from your wrist.<br><span style="color: #D4FF3A">Phone stays in your pocket.</span></h2>
+    <p style="margin: 24px 0 0; font-size: 18px; line-height: 1.6; color: rgba(245,245,247,0.65); max-width: 560px">Pick a template, punch in reps and weight, tap the check. The rest timer counts down on your wrist and tells you what's next.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-end; margin-top: 64px">
+      <div style="display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end">
+          <div style="position: relative; width: 190px"><div style="position: absolute; right: -7px; top: 52px; width: 6px; height: 34px; border-radius: 3px; background: #2A2B30"></div><div style="border-radius: 52px; border: 11px solid #1C1D21; overflow: hidden; background: #000"><img src="img/watch-start.png" loading="lazy" decoding="async" alt="Apple Watch: Start workout, list of templates" style="display: block; width: 100%; aspect-ratio: 416 / 496"></div></div>
+          <div style="position: relative; width: 190px"><div style="position: absolute; right: -7px; top: 52px; width: 6px; height: 34px; border-radius: 3px; background: #2A2B30"></div><div style="border-radius: 52px; border: 11px solid #1C1D21; overflow: hidden; background: #000"><img src="img/watch-set.png" loading="lazy" decoding="async" alt="Apple Watch: Bench Press set 1 of 4, 8 reps at 80 kg" style="display: block; width: 100%; aspect-ratio: 416 / 496"></div></div>
+          <div style="position: relative; width: 190px"><div style="position: absolute; right: -7px; top: 52px; width: 6px; height: 34px; border-radius: 3px; background: #2A2B30"></div><div style="border-radius: 52px; border: 11px solid #1C1D21; overflow: hidden; background: #000"><img src="img/watch-rest.png" loading="lazy" decoding="async" alt="Apple Watch: rest timer at 2:56, next Bench Press 8 by 80" style="display: block; width: 100%; aspect-ratio: 416 / 496"></div></div>
+        </div>
+        <span style="font: 500 12px 'JetBrains Mono', monospace; letter-spacing: 0.1em; color: rgba(245,245,247,0.6)">APPLE WATCH</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 24px; position: relative">
+        <div style="position: relative; width: 236px; height: 236px; border-radius: 50%; border: 12px solid #1C1D21; background: #000; box-sizing: border-box; overflow: hidden">
+          <div style="position: absolute; inset: 8px; border-radius: 50%; background: conic-gradient(#D4FF3A 0 32%, #1C1D21 32% 100%)"></div>
+          <div style="position: absolute; inset: 14px; border-radius: 50%; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+            <span style="font: 500 10px 'JetBrains Mono', monospace; letter-spacing: 0.1em; color: rgba(245,245,247,0.6)"><span style="color: #D4FF3A">●</span> SQUAT · 2/4</span>
+            <span style="font-size: 58px; font-weight: 200; line-height: 1; color: #D4FF3A; margin-top: 6px">5</span>
+            <span style="font: 500 10px 'JetBrains Mono', monospace; letter-spacing: 0.1em; color: #D4FF3A">REPS</span>
+            <span style="font: 400 15px 'JetBrains Mono', monospace; margin-top: 4px">100 kg</span>
+            <span style="width: 34px; height: 34px; border-radius: 50%; background: #D4FF3A; display: inline-flex; align-items: center; justify-content: center; margin-top: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>
+          </div>
+        </div>
+        <span style="font: 500 12px 'JetBrains Mono', monospace; letter-spacing: 0.1em; color: rgba(245,245,247,0.6)">WEAR OS</span>
+        <span style="position: absolute; top: -40px; right: -96px; transform: rotate(8deg); font: 700 32px/1 Caveat, cursive; color: #D4FF3A; white-space: nowrap">coming soon!</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="progress" style="border-top: 1px solid rgba(255,255,255,0.07)">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 80px; align-items: center">
+    <div style="flex: 1 1 440px; min-width: 0">
+      <p style="margin: 0 0 20px; font: 500 14px 'JetBrains Mono', monospace; color: #D4FF3A">See your progress</p>
+      <h2 style="margin: 0; font-size: clamp(36px, 6vw, 56px); line-height: 1.04; font-weight: 800; letter-spacing: -0.03em">Watch the<br><span style="color: #D4FF3A">numbers climb.</span></h2>
+      <p style="margin: 24px 0 0; font-size: 18px; line-height: 1.6; color: rgba(245,245,247,0.65); max-width: 480px">Total volume over time, broken down per exercise and muscle group. Personal records detected the moment you set them.</p>
+      <ul style="margin: 28px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font: 400 15px 'JetBrains Mono', monospace; color: rgba(245,245,247,0.75)">
+        <li>— Every session: duration, volume, sets, PR badges</li>
+        <li>— PR fresh start after a break</li>
+        <li>— Rate each session and add notes</li>
+      </ul>
+    </div>
+    <div style="flex: 0 1 auto; display: flex; gap: 24px; align-items: flex-start; margin: 0 auto">
+      <div style="width: 300px; border-radius: 48px; border: 10px solid #1C1D21; overflow: hidden; background: #000"><img src="img/progress.png" loading="lazy" decoding="async" alt="Progress screen: 266.4 tonnes total volume over 3 months" style="display: block; width: 100%; aspect-ratio: 9 / 20"></div>
+    </div>
+  </div>
+</section>
+
+<section id="templates" style="border-top: 1px solid rgba(255,255,255,0.07)">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap-reverse; gap: 80px; align-items: center">
+    <div style="flex: 0 1 auto; margin: 0 auto">
+      <div style="width: 300px; border-radius: 48px; border: 10px solid #1C1D21; overflow: hidden; background: #000"><img src="img/templates.png" loading="lazy" decoding="async" alt="Templates screen listing routines, Pull A marked next up" style="display: block; width: 100%; aspect-ratio: 9 / 20"></div>
+    </div>
+    <div style="flex: 1 1 440px; min-width: 0">
+      <p style="margin: 0 0 20px; font: 500 14px 'JetBrains Mono', monospace; color: #D4FF3A">Templates</p>
+      <h2 style="margin: 0; font-size: clamp(36px, 6vw, 56px); line-height: 1.04; font-weight: 800; letter-spacing: -0.03em">Your split,<br><span style="color: #D4FF3A">sorted.</span></h2>
+      <p style="margin: 24px 0 0; font-size: 18px; line-height: 1.6; color: rgba(245,245,247,0.65); max-width: 480px">Organise routines into folders like Bulking or Cutting. Pin exercise notes, like “bar height 17, safeties on 5”, so they show up every time.</p>
+    </div>
+  </div>
+</section>
+
+<section id="coach" style="border-top: 1px solid rgba(255,255,255,0.07)">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 120px 32px">
+    <div style="display: flex; flex-wrap: wrap; gap: 80px; align-items: center">
+      <div style="flex: 1 1 480px; min-width: 0">
+        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 24px">
+          <span style="width: 44px; height: 44px; border-radius: 50%; background: #D4FF3A; display: inline-flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8.5 6v12M13 8v8M17.5 10v4"></path></svg></span>
+          <span style="font: 500 14px 'JetBrains Mono', monospace; color: #D4FF3A">AI Coach</span>
+        </div>
+        <h2 style="margin: 0; font-size: clamp(36px, 6vw, 56px); line-height: 1.04; font-weight: 800; letter-spacing: -0.03em">Tell it what to change.<br><span style="color: #D4FF3A">It changes it.</span></h2>
+        <p style="margin: 24px 0 0; font-size: 18px; line-height: 1.6; color: rgba(245,245,247,0.65); max-width: 520px">Type, or hold the mic and talk. The coach reviews your templates, edits them, builds new ones and keeps your library tidy. You can undo anything.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 36px">
+          <div style="background: #0E0E0F; border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+            <span style="font: 500 12px 'JetBrains Mono', monospace; letter-spacing: 0.1em; color: #D4FF3A">REVIEW</span>
+            <p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(245,245,247,0.7)">“Does this look good? Is it missing something?” Get a straight answer on your routine.</p>
+          </div>
+          <div style="background: #0E0E0F; border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+            <span style="font: 500 12px 'JetBrains Mono', monospace; letter-spacing: 0.1em; color: #D4FF3A">EDIT</span>
+            <p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(245,245,247,0.7)">Swap exercises, add or drop them, change sets and reps. Applied straight to the template.</p>
+          </div>
+          <div style="background: #0E0E0F; border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+            <span style="font: 500 12px 'JetBrains Mono', monospace; letter-spacing: 0.1em; color: #D4FF3A">CREATE</span>
+            <p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(245,245,247,0.7)">Describe a split and get the templates. Or ask for three variations of your pull day.</p>
+          </div>
+          <div style="background: #0E0E0F; border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+            <span style="font: 500 12px 'JetBrains Mono', monospace; letter-spacing: 0.1em; color: #D4FF3A">ORGANISE</span>
+            <p style="margin: 0; font-size: 15px; line-height: 1.5; color: rgba(245,245,247,0.7)">Duplicate, rename, delete, sort into folders. Library changes wait for your Confirm.</p>
+          </div>
+        </div>
+      </div>
+      <div style="flex: 0 1 auto; display: flex; gap: 24px; align-items: flex-start; margin: 0 auto">
+        <div style="width: 260px; border-radius: 44px; border: 9px solid #1C1D21; overflow: hidden; background: #000"><img src="img/coach-prompt.png" loading="lazy" decoding="async" alt="Coach sheet: Tell me what to change, with suggestions and voice input" style="display: block; width: 100%; aspect-ratio: 1206 / 2622"></div>
+        <div style="width: 260px; border-radius: 44px; border: 9px solid #1C1D21; overflow: hidden; background: #000; margin-top: 64px"><img src="img/coach-applied.png" loading="lazy" decoding="async" alt="Coach swaps Barbell Row for Seated Cable Row and adds Face Pull, with Undo" style="display: block; width: 100%; aspect-ratio: 1206 / 2622"></div>
+      </div>
+    </div>
+    <div style="margin-top: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+      <span style="font: 500 12px 'JetBrains Mono', monospace; letter-spacing: 0.1em; color: rgba(245,245,247,0.6); margin-right: 8px">TRY</span>
+      <span style="background: #1C1D21; border-radius: 999px; padding: 12px 18px; font-size: 15px">Build me a push / pull / legs split</span>
+      <span style="background: #1C1D21; border-radius: 999px; padding: 12px 18px; font-size: 15px">Make 3 variations of my pull day</span>
+      <span style="background: #1C1D21; border-radius: 999px; padding: 12px 18px; font-size: 15px">Is my leg day missing anything?</span>
+      <span style="background: #1C1D21; border-radius: 999px; padding: 12px 18px; font-size: 15px">Put my leg days in a Legs folder</span>
+      <span style="background: #1C1D21; border-radius: 999px; padding: 12px 18px; font-size: 15px">Cut it down to 30 minutes</span>
+    </div>
+    <p style="margin: 28px 0 0; font: 400 13px 'JetBrains Mono', monospace; color: rgba(245,245,247,0.6)">Coach availability depends on your plan.</p>
+  </div>
+</section>
+
+<section id="download" style="border-top: 1px solid rgba(255,255,255,0.07); background-color: #000; background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px); background-size: 48px 48px">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 140px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px">
+    <h2 style="margin: 0; font-size: clamp(32px, 5.5vw, 52px); line-height: 1.08; font-weight: 800; letter-spacing: -0.035em">Clearly another workout tracking app.<br><span style="color: #D4FF3A">Clearly the one you'll actually use.</span></h2>
+    <p style="margin: 8px 0 0; font: 400 15px/1.6 'JetBrains Mono', monospace; color: rgba(245,245,247,0.6); max-width: 560px">Syncs to your account. Sets logged offline sync when you're back.</p>
+    <div style="position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px">
+      <button type="button" disabled style="display: inline-flex; flex-direction: column; align-items: flex-start; background: #1C1D21; color: rgba(245,245,247,0.6); border: 1px solid rgba(255,255,255,0.1); padding: 14px 28px; border-radius: 18px; min-width: 210px; box-sizing: border-box; font-family: inherit; cursor: not-allowed">
+        <span style="font-size: 12px; font-weight: 500">Download on the</span><span style="font-size: 21px; font-weight: 700">App Store</span>
+      </button>
+      <button type="button" disabled style="display: inline-flex; flex-direction: column; align-items: flex-start; background: #1C1D21; color: rgba(245,245,247,0.6); border: 1px solid rgba(255,255,255,0.1); padding: 14px 28px; border-radius: 18px; min-width: 210px; box-sizing: border-box; font-family: inherit; cursor: not-allowed">
+        <span style="font-size: 12px; font-weight: 500">Get it on</span><span style="font-size: 21px; font-weight: 700">Google Play</span>
+      </button>
+      <div aria-hidden="true" style="position: absolute; left: 100%; top: -54px; margin-left: 8px; display: flex; flex-direction: column; align-items: flex-start">
+        <span style="font: 700 40px/1 Caveat, cursive; color: #D4FF3A; transform: rotate(-8deg); white-space: nowrap">coming soon!</span>
+        <svg width="70" height="56" viewBox="0 0 70 56" fill="none" stroke="#D4FF3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px"><path d="M40 6 C 34 30, 22 42, 6 46"></path><path d="M16 36 L 6 46 L 18 52"></path></svg>
+      </div>
+    </div>
+    <p style="margin: 0; font: 400 13px 'JetBrains Mono', monospace; color: rgba(245,245,247,0.6)">Not in the stores yet.</p>
+  </div>
+</section>
+
+<footer style="border-top: 1px solid rgba(255,255,255,0.07)">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; font: 400 13px 'JetBrains Mono', monospace; color: rgba(245,245,247,0.6)">
+    <span style="font: 700 15px 'JetBrains Mono', monospace; color: #F5F5F7">REP <span style="color: #D4FF3A">FTW</span></span>
+    <nav style="display: flex; flex-wrap: wrap; gap: 24px">
+      <a href="privacy.html" style="color: rgba(245,245,247,0.6)">Privacy policy</a>
+      <a href="delete-account.html" style="color: rgba(245,245,247,0.6)">Delete your account</a>
+      <a href="mailto:phknup@gmail.com" style="color: rgba(245,245,247,0.6)">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
