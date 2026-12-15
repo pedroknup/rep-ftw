@@ -19,6 +19,32 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#000;overflow-x:hidden}
 a{color:#F5F5F7;text-decoration:none}a:hover{color:#fff}
 img{max-width:100%}
+.beta{width:100%;max-width:520px;margin-top:40px;text-align:left;display:flex;flex-direction:column;gap:20px;background:#0E0E0F;border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:32px;box-sizing:border-box;scroll-margin-top:24px}
+.beta-head{display:flex;flex-direction:column;gap:8px}
+.beta-kicker{font:500 12px ui-monospace,"SF Mono",SFMono-Regular,"JetBrains Mono",Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#D4FF3A}
+.beta h3{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em}
+.beta-head p{margin:0;font-size:15px;line-height:1.5;color:rgba(245,245,247,0.65)}
+.beta-platform{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.beta-platform legend,.beta-field>span{font:500 12px ui-monospace,"SF Mono",SFMono-Regular,"JetBrains Mono",Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,245,247,0.6);margin-bottom:8px;padding:0}
+.beta-field>span em{font-style:normal;text-transform:none;letter-spacing:0;color:rgba(245,245,247,0.45)}
+.beta-platform label{position:relative}
+.beta-platform input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.beta-platform span{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,0.14);font-weight:600;font-size:16px;color:rgba(245,245,247,0.75)}
+.beta-platform input:checked+span{background:#D4FF3A;border-color:#D4FF3A;color:#0A0A0A}
+.beta-platform input:focus-visible+span{outline:2px solid #D4FF3A;outline-offset:2px}
+.beta-field{display:flex;flex-direction:column}
+.beta-field input,.beta-field textarea{font:inherit;font-size:16px;color:#F5F5F7;background:#000;border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:13px 16px;outline:none;resize:vertical}
+.beta-field input::placeholder,.beta-field textarea::placeholder{color:rgba(245,245,247,0.38)}
+.beta-field input:focus,.beta-field textarea:focus{border-color:#D4FF3A}
+.beta-field input[aria-invalid=true]{border-color:#FF6A5C}
+.beta-field small{margin-top:8px;font-size:13px;line-height:1.4;color:rgba(245,245,247,0.55)}
+.beta-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.beta button{min-height:54px;border:0;border-radius:16px;background:#D4FF3A;color:#0A0A0A;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.beta button:disabled{opacity:.55;cursor:progress}
+.beta-status{margin:0;font-size:14px;line-height:1.5;color:rgba(245,245,247,0.7);min-height:0}
+.beta-status.error{color:#FF8A7E}
+.beta.done{align-items:center;text-align:center}
+@media (max-width:640px){.beta{padding:24px 20px;border-radius:20px}}
 section{scroll-margin-top:16px}
 @media (max-width:640px){
   header nav a:not(:last-child){display:none}
@@ -27,7 +53,7 @@ section{scroll-margin-top:16px}
   #top>div:last-child>div:not(:nth-child(2)){display:none}
   #log>div,#watch>div,#progress>div,#templates>div,#coach>div{padding-top:80px!important;padding-bottom:80px!important}
   #download>div{padding:96px 24px!important}
-  #download [aria-hidden]{left:auto!important;right:0;top:-70px!important}
+  #download div[aria-hidden]{left:auto!important;right:0;top:-70px!important}
   #watch span[style*="Caveat"]{right:-20px!important}
   #coach img[src$="coach-applied.png"]{display:none}
   #coach div:has(>img[src$="coach-applied.png"]){display:none}
@@ -47,7 +73,7 @@ section{scroll-margin-top:16px}
     <a href="#templates" style="color: rgba(245,245,247,0.7)">Templates</a>
     <a href="#watch" style="color: rgba(245,245,247,0.7)">Watch</a>
     <a href="#coach" style="color: rgba(245,245,247,0.7)">Coach</a>
-    <a href="#download" style="background: #D4FF3A; color: #0A0A0A; font: 600 15px -apple-system, BlinkMacSystemFont, &quot;SF Pro Display&quot;, &quot;SF Pro Text&quot;, Inter, system-ui, sans-serif; padding: 12px 22px; border-radius: 999px">Get the app</a>
+    <a href="#beta" style="background: #D4FF3A; color: #0A0A0A; font: 600 15px -apple-system, BlinkMacSystemFont, &quot;SF Pro Display&quot;, &quot;SF Pro Text&quot;, Inter, system-ui, sans-serif; padding: 12px 22px; border-radius: 999px">Join the beta</a>
   </nav>
 </header>
 
@@ -57,7 +83,7 @@ section{scroll-margin-top:16px}
   <h1 style="margin: 0; font-size: clamp(44px, 9vw, 88px); line-height: 1; font-weight: 800; letter-spacing: -0.022em">Clearly another<br><span style="color: #D4FF3A">workout tracking app.</span></h1>
   <p style="margin: 28px 0 0; font-size: 20px; line-height: 1.5; color: rgba(245,245,247,0.65); max-width: 560px">We know. But this one gets out of your way so you can lift. Big numbers, few taps, and no wrestling with tiny input boxes between sets. For iPhone, Apple Watch and Android.</p>
   <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px">
-    <a href="#download" style="background: #D4FF3A; color: #0A0A0A; font-weight: 700; font-size: 17px; padding: 18px 30px; border-radius: 18px">Start lifting →</a>
+    <a href="#beta" style="background: #D4FF3A; color: #0A0A0A; font-weight: 700; font-size: 17px; padding: 18px 30px; border-radius: 18px">Start lifting →</a>
     <a href="#log" style="font-weight: 600; font-size: 17px; padding: 18px 30px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.18)">See how it works</a>
   </div>
 
@@ -218,7 +244,36 @@ section{scroll-margin-top:16px}
         <svg width="70" height="56" viewBox="0 0 70 56" fill="none" stroke="#D4FF3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px"><path d="M40 6 C 34 30, 22 42, 6 46"></path><path d="M16 36 L 6 46 L 18 52"></path></svg>
       </div>
     </div>
-    <p style="margin: 0; font: 400 13px ui-monospace, &quot;SF Mono&quot;, SFMono-Regular, &quot;JetBrains Mono&quot;, Menlo, monospace; color: rgba(245,245,247,0.6)">Not in the stores yet.</p>
+    <p style="margin: 0; font: 400 13px ui-monospace, &quot;SF Mono&quot;, SFMono-Regular, &quot;JetBrains Mono&quot;, Menlo, monospace; color: rgba(245,245,247,0.6)">Not in the stores yet. Want in early?</p>
+
+    <form id="beta" class="beta" novalidate>
+      <div class="beta-head">
+        <span class="beta-kicker">Beta</span>
+        <h3>Join the beta</h3>
+        <p>Get Rep on your phone before it hits the stores. We'll invite you through TestFlight or Google Play.</p>
+      </div>
+      <fieldset class="beta-platform">
+        <legend>Your phone</legend>
+        <label><input type="radio" name="platform" value="ios" checked><span>iPhone</span></label>
+        <label><input type="radio" name="platform" value="android"><span>Android</span></label>
+      </fieldset>
+      <label class="beta-field">
+        <span>Email</span>
+        <input type="email" name="email" required autocomplete="email" maxlength="254" placeholder="you@example.com">
+        <small id="beta-email-hint">Use the email on your Apple ID, so the TestFlight invite reaches you.</small>
+      </label>
+      <label class="beta-field">
+        <span>Name <em>optional</em></span>
+        <input type="text" name="name" autocomplete="name" maxlength="100">
+      </label>
+      <label class="beta-field">
+        <span>How do you train? <em>optional</em></span>
+        <textarea name="note" rows="3" maxlength="1000" placeholder="e.g. PPL 5x a week, currently logging in a notes app"></textarea>
+      </label>
+      <label class="beta-hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <button type="submit">Request an invite</button>
+      <p class="beta-status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
@@ -234,5 +289,59 @@ section{scroll-margin-top:16px}
 </footer>
 
 </div>
+<script>
+(() => {
+  const API = 'https://rep-api-dev-yy5bndv5la-ew.a.run.app/beta-signups';
+  const form = document.getElementById('beta');
+  const status = form.querySelector('.beta-status');
+  const email = form.elements.email;
+  const hint = document.getElementById('beta-email-hint');
+  const button = form.querySelector('button');
+  const hints = {
+    ios: 'Use the email on your Apple ID, so the TestFlight invite reaches you.',
+    android: 'Use the Gmail address you use on Google Play, so the testing invite reaches you.',
+  };
+  form.addEventListener('change', (e) => {
+    if (e.target.name === 'platform') hint.textContent = hints[e.target.value];
+  });
+  email.addEventListener('input', () => email.removeAttribute('aria-invalid'));
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.className = 'beta-status';
+    if (!email.value.trim() || !email.checkValidity()) {
+      email.setAttribute('aria-invalid', 'true');
+      status.classList.add('error');
+      status.textContent = 'Enter a valid email address.';
+      email.focus();
+      return;
+    }
+    const f = form.elements;
+    const body = {
+      email: f.email.value.trim(),
+      platform: f.platform.value,
+      name: f.name.value.trim() || undefined,
+      note: f.note.value.trim() || undefined,
+      website: f.website.value || undefined,
+      source: 'landing',
+    };
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    try {
+      const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (res.status === 429) throw new Error('Too many tries. Wait a minute and try again.');
+      if (!res.ok) throw new Error('Something went wrong. Check your email address and try again.');
+      form.classList.add('done');
+      form.innerHTML = '<span class="beta-kicker">You\u2019re on the list</span><h3>Thanks. We\u2019ll be in touch.</h3>' +
+        '<p class="beta-status">We\u2019ll email ' + body.email.replace(/[<>&"]/g, '') + ' when your ' +
+        (body.platform === 'ios' ? 'TestFlight' : 'Google Play') + ' invite is ready.</p>';
+    } catch (err) {
+      status.classList.add('error');
+      status.textContent = err instanceof TypeError ? 'Couldn\u2019t reach the server. Check your connection and try again.' : err.message;
+      button.disabled = false;
+      button.textContent = 'Request an invite';
+    }
+  });
+})();
+</script>
 </body>
 </html>
