@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#000;overflow-x:hidden}
@@ -46,7 +46,9 @@ img{max-width:100%}
 .beta.done{align-items:center;text-align:center}
 @media (max-width:640px){.beta{padding:24px 20px;border-radius:20px}}
 section{scroll-margin-top:16px}
-/* Try-it widget: web port of the iOS ExerciseBlockView + SetCardView */
+/* Try-it widget: web port of the iOS WorkoutScreenView / ExerciseBlockView / SetCardView /
+   RestOverlayView / MinimizedRestTimerView. The phone screen is laid out at 393x852pt (sizes are
+   the app's own point sizes) and zoomed to fit, so it never changes height. */
 .try{display:flex;flex-wrap:wrap;gap:64px;align-items:center;margin-top:56px}
 .try-copy{flex:1 1 360px;min-width:0}
 .try-copy p{margin:0;font-size:18px;line-height:1.6;color:rgba(245,245,247,0.65);max-width:460px}
@@ -54,68 +56,122 @@ section{scroll-margin-top:16px}
 .try-copy kbd{font:inherit;color:#D4FF3A}
 .try-stage{flex:0 1 380px;margin:0 auto;position:relative;width:100%;max-width:380px}
 .try-note{position:absolute;top:-46px;right:-18px;transform:rotate(6deg);font:700 30px/1 Caveat,cursive;color:#D4FF3A;white-space:nowrap;pointer-events:none}
-.demo{--accent:#D4FF3A;--ink:#0A0A0A;--elev:#1C1D21;--hair:rgba(255,255,255,0.07);--tp:#F5F5F7;--tm:rgba(245,245,247,0.55);--td:rgba(245,245,247,0.35);--mono:ui-monospace,"SF Mono",SFMono-Regular,"JetBrains Mono",Menlo,monospace;
-  background:#000;border:10px solid #1C1D21;border-radius:44px;padding:14px 0 8px;overflow:hidden;color:var(--tp);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
-.demo button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-.demo button:focus-visible,.demo [tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.demo-rest{margin:0 16px 4px;display:flex;align-items:center;gap:12px;background:var(--elev);border-radius:16px;padding:10px 14px;font:500 12px var(--mono);letter-spacing:.06em;color:var(--tm)}
-.demo-rest[hidden]{display:none}
-.demo-rest b{font:300 20px -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;color:var(--accent);letter-spacing:0;min-width:44px}
-.demo-rest i{flex:1;height:3px;border-radius:2px;background:var(--hair);overflow:hidden;position:relative}
-.demo-rest i::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,1))}
-.demo-rest button{color:var(--tp);font:600 13px var(--mono)}
-.demo-head{padding:20px 20px 12px}
-.demo-head h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}
-.demo-meta{margin-top:4px;font:400 11px var(--mono);color:var(--td)}
-.demo-dots{display:flex;align-items:center;gap:6px;padding:0 20px 16px;font:400 11px var(--mono);color:var(--tm)}
-.demo-dots span{width:6px;height:6px;border-radius:50%;background:var(--hair);transition:background .25s}
-.demo-dots span.on{background:var(--accent)}
-.demo-dots em{font-style:normal;margin-left:4px}
-.demo-sets{padding-bottom:16px}
-.demo-row{display:flex;align-items:center;width:100%;padding:12px 20px;box-sizing:border-box;opacity:.55;text-align:left}
-.demo-row.done{opacity:.45}
-.demo-row .n{width:32px;font:500 14px var(--mono)}
-.demo-row .v{flex:1;font-size:14px;font-weight:500}
-.demo-row .v small{font:400 11px var(--mono);color:var(--tm);margin-left:3px}
-.demo-row .ok{width:12px;height:12px;color:rgba(245,245,247,0.9)}
-.demo-row .pr{font:700 9px var(--mono);color:var(--ink);background:var(--accent);border-radius:999px;padding:2px 6px;margin-right:8px}
-.demo-card{margin:8px 16px;background:var(--elev);border-radius:24px;box-shadow:0 0 0 1.5px rgba(212,255,58,0.5),0 8px 24px rgba(212,255,58,0.08);touch-action:pan-y;cursor:grab;will-change:transform;animation:demo-in .32s cubic-bezier(.2,.9,.3,1.2)}
-.demo-card.dragging{cursor:grabbing}
-.demo-card.spring{transition:transform .38s cubic-bezier(.34,1.56,.64,1)}
-@keyframes demo-in{from{opacity:0;transform:scale(.96)}}
-.demo-ch{display:flex;justify-content:space-between;align-items:flex-start;padding:20px 20px 16px;font:500 11px var(--mono)}
-.demo-ch .act{display:flex;align-items:center;gap:4px;color:var(--accent)}
-.demo-ch .act::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.demo-ch .hist{text-align:right;display:flex;flex-direction:column;gap:2px}
-.demo-ch .hist span:first-child{color:var(--accent)}
-.demo-ch .hist span+span{color:var(--td);font-weight:400}
-.demo-nums{display:flex;align-items:center;padding:0 20px 16px}
-.demo-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--tp);border-radius:16px;padding:4px 0}
-.demo-col .big{font-size:88px;font-weight:200;line-height:1;letter-spacing:-.02em;display:inline-block}
-.demo-col .mid{font-size:64px;font-weight:200;line-height:1.1;letter-spacing:-.02em;display:inline-block}
-.demo-col .unit{font-size:22px;color:var(--td);margin-left:2px}
-.demo-col .lbl{font:400 11px var(--mono);color:var(--tm)}
-.demo-col.on .big,.demo-col.on .mid,.demo-col.on .unit,.demo-col.on .lbl{color:var(--accent)}
-.demo-col .bump{animation:demo-bump .22s ease-out}
-@keyframes demo-bump{40%{transform:scale(1.08)}}
-.demo-div{width:1px;height:64px;background:var(--hair)}
-.demo-steps{display:flex;gap:12px;padding:0 20px 16px}
-.demo-step{flex:1;display:flex;align-items:center;justify-content:center;gap:10px}
-.demo-step button{width:40px;height:40px;border-radius:50%;background:var(--elev);box-shadow:inset 0 0 0 1px var(--hair);display:inline-flex;align-items:center;justify-content:center;transition:transform .1s}
-.demo-step button:active{transform:scale(.92)}
-.demo-step div{min-width:44px;text-align:center;display:flex;flex-direction:column;gap:1px;font:500 10px var(--mono);color:var(--tm)}
-.demo-step div small{font:400 9px var(--mono);color:var(--td)}
-.demo-go{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 40px);height:60px;margin:0 20px 20px;border-radius:16px;background:var(--accent)!important;color:var(--ink)!important;font-size:17px!important;font-weight:600!important;transition:transform .1s}
-.demo-go:active{transform:scale(.98)}
-.demo-fin{margin:8px 16px;padding:22px 20px;border-radius:24px;background:var(--elev);display:flex;align-items:center;justify-content:space-between;gap:12px;font:500 12px var(--mono);letter-spacing:.06em;color:var(--accent)}
-.demo-fin button{color:var(--tp);font:600 14px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.18)}
-.demo-col .mid[data-len="4"]{font-size:52px}
-.demo-col .mid[data-len="5"]{font-size:44px}
-@media (max-width:400px){.demo-col .big{font-size:72px}.demo-col .mid{font-size:50px}.demo-col .mid[data-len="4"]{font-size:42px}.demo-col .mid[data-len="5"]{font-size:36px}.demo-col .unit{font-size:18px}.demo-steps{gap:4px;padding:0 12px 16px}.demo-step{gap:6px}.demo-step button{width:36px;height:36px}.demo-step div{min-width:38px}.demo-go{width:calc(100% - 24px);margin:0 12px 16px}.demo{border-width:7px;border-radius:36px}.demo-card{margin:8px}.demo-ch{padding:16px 14px 12px;font-size:10px;white-space:nowrap}.demo-nums{padding:0 8px 12px}.demo-head,.demo-dots{padding-left:16px;padding-right:16px}.demo-row{padding-left:16px;padding-right:16px}.demo-step div{min-width:34px;font-size:9px}}
-.demo-col>span:first-child{white-space:nowrap}
-@media (max-width:340px){.demo-steps{gap:2px;padding:0 6px 14px}.demo-step{gap:3px}.demo-step button{width:32px;height:32px}.demo-step div{min-width:30px;font-size:8px}.demo-col .big{font-size:60px}.demo-col .mid{font-size:42px}.demo-col .mid[data-len="4"]{font-size:36px}.demo-col .mid[data-len="5"]{font-size:30px}}
-.demo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (prefers-reduced-motion:reduce){.demo-card,.demo-col .bump{animation:none}.demo-card.spring{transition:none}}
+.demo{position:relative;aspect-ratio:393/852;border:10px solid #1C1D21;border-radius:56px;overflow:hidden;background:#000}
+.ph{--accent:#D4FF3A;--ink:#0A0A0A;--surface:#0E0E0F;--elev:#1C1D21;--hair:rgba(255,255,255,0.07);--tp:#F5F5F7;--tm:rgba(245,245,247,0.55);--td:rgba(245,245,247,0.35);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,"JetBrains Mono",monospace;
+  position:absolute;top:0;left:0;width:393px;height:852px;transform-origin:0 0;display:flex;flex-direction:column;background:#000;color:var(--tp);font:400 17px var(--sans);
+  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;line-height:normal}
+.ph button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+.ph button:focus-visible,.ph [tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ph svg{display:block}
+.ph-status{position:relative;z-index:5;height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 30px 0 52px;box-sizing:border-box;font:600 17px var(--sans)}
+.ph-status span:last-child{display:flex;gap:7px;align-items:center}
+.ph-head{flex:none;display:flex;justify-content:space-between;align-items:flex-start;padding:16px 20px 12px}
+.ph-live{display:flex;align-items:center;gap:4px;font:500 11px var(--mono);color:var(--accent)}
+.ph-live::before,.ex-card .act::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.ph-title{margin-top:4px;font:700 26px var(--sans)}
+.ph-count{text-align:right;display:flex;flex-direction:column;gap:2px;align-items:flex-end}
+.ph-count b{font:700 26px var(--sans);color:var(--accent)}
+.ph-count span{font:500 11px var(--mono);color:var(--tm)}
+.ph-nav{flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 8px;font:500 11px var(--mono);color:var(--tm)}
+.ph-nav i{width:44px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--td)}
+.ph-nav i.on{color:var(--tp)}
+.ph-bar{flex:none;height:2px;background:var(--hair)}
+.ph-bar i{display:block;height:2px;background:var(--accent);transition:width .3s ease-in-out}
+.ph-scroll{flex:1;overflow:hidden;position:relative}
+.ph-list{padding-bottom:400px}
+.ex{transition:opacity .3s}
+.ex.all{opacity:.45}
+.ex-h{display:flex;justify-content:space-between;align-items:flex-start;padding:20px 20px 12px}
+.ex-h h3{margin:0;font:600 22px var(--sans)}
+.ex-m{margin-top:4px;font:400 11px var(--mono);color:var(--td)}
+.ex-h i{color:var(--td);padding-top:4px}
+.ex-dots{display:flex;align-items:center;gap:6px;padding:0 20px 16px;font:400 11px var(--mono);color:var(--tm)}
+.ex-dots span{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+.ex-dots span.on{background:var(--accent)}
+.ex-dots em{font-style:normal;margin-left:4px}
+.ex-sets{padding-bottom:16px}
+.ex-div{height:.5px;background:rgba(255,255,255,0.05)}
+.ex-row{display:flex;align-items:center;padding:12px 20px;opacity:.55}
+.ex-row.done{opacity:.45}
+.ex-row .n{width:32px;font:500 14px var(--mono)}
+.ex-row .v{flex:1;display:flex;align-items:baseline;gap:3px;font:500 14px var(--sans)}
+.ex-row .v small{font:400 11px var(--mono);color:var(--tm)}
+.ex-row .ok{color:rgba(245,245,247,0.4)}
+.ex-card{display:flow-root;margin:8px 16px;background:var(--elev);border-radius:24px;box-shadow:inset 0 0 0 1.5px rgba(212,255,58,0.5),0 8px 24px rgba(212,255,58,0.08);touch-action:pan-y;cursor:grab}
+.ex-card.drag{cursor:grabbing}
+.ex-card.spring{transition:transform .3s cubic-bezier(.34,1.45,.64,1)}
+.ex-card .top{display:flex;justify-content:space-between;align-items:flex-start;padding:20px 20px 16px;font:500 11px var(--mono)}
+.ex-card .act{display:flex;align-items:center;gap:4px;color:var(--accent)}
+.ex-card .hist{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.ex-card .hist span:first-child{color:var(--accent)}
+.ex-card .hist span+span{font-weight:400;color:var(--td)}
+.ex-nums{display:flex;align-items:center;padding:0 20px 16px}
+.ex-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ex-col .num{display:flex;align-items:baseline;gap:2px;white-space:nowrap}
+.ex-col .big{font:100 88px/1.2 var(--sans)}
+.ex-col .mid{font:100 64px/1.2 var(--sans)}
+.ex-col .unit{font:400 22px var(--sans);color:var(--td)}
+.ex-col .lbl{font:400 11px var(--mono);color:var(--tm)}
+.ex-col.on .big,.ex-col.on .mid,.ex-col.on .unit,.ex-col.on .lbl{color:var(--accent)}
+.ex-sep{width:1px;height:64px;background:var(--hair);flex:none}
+.ex-steps{display:flex;gap:12px;padding:0 20px 16px}
+.ex-step{flex:1;display:flex;align-items:center;justify-content:center;gap:10px}
+.ex-step button{width:40px;height:40px;border-radius:50%;background:var(--elev);box-shadow:inset 0 0 0 1px var(--hair);display:flex;align-items:center;justify-content:center}
+.ex-step button:active{opacity:.6}
+.ex-step div{min-width:44px;display:flex;flex-direction:column;align-items:center;gap:1px;font:500 10px var(--mono);color:var(--tm)}
+.ex-step div small{font:400 9px var(--mono);color:var(--td)}
+.ph .ex-go{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 40px);height:60px;margin:0 20px 20px;border-radius:16px;background:var(--accent);color:var(--ink);font:600 17px var(--sans)}
+.ph .ex-go:active,.ph .r-skip:active{opacity:.8}
+/* Full rest overlay */
+.r-full,.r-fin{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;opacity:0;visibility:hidden;transition:opacity .25s ease-in-out,visibility 0s .25s;z-index:3}
+.ph.resting .r-full,.ph.finished .r-fin{opacity:1;visibility:visible;transition:opacity .25s ease-in-out}
+.ph.resting.mini .r-full{opacity:0;visibility:hidden;transition:opacity .25s ease-in-out,visibility 0s .25s}
+.r-full .r-min{position:absolute;top:56px;right:20px}
+.r-lbl{margin-top:96px;display:flex;align-items:center;gap:6px;font:500 11px var(--mono);color:var(--accent)}
+.r-lbl span:first-child{font:13px var(--sans)}
+.r-ring{position:relative;width:300px;height:300px;margin-top:40px;flex:none}
+.r-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.r-ring circle{fill:none;stroke-width:3}
+.r-ring .arc,.r-mring .arc{stroke:var(--accent);stroke-linecap:round;transition:stroke-dasharray 1s linear}
+.r-ring .trk,.r-mring .trk{stroke:var(--hair)}
+.r-time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.r-time b{font:200 110px/1.2 var(--sans);font-variant-numeric:tabular-nums}
+.r-time span{font:400 11px var(--mono);color:var(--td)}
+.r-next{margin-top:48px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.r-next span:first-child{font:500 11px var(--mono);color:var(--td)}
+.r-next b{font:600 22px var(--sans)}
+.r-next span:last-child{font:400 17px var(--sans);color:var(--tm)}
+.r-ctl{margin-top:auto;width:100%;box-sizing:border-box;padding:0 20px 113px;display:flex;flex-direction:column;gap:12px}
+.r-ctl div{display:flex;gap:12px}
+.r-ctl div button{flex:1;height:48px;border-radius:12px;background:var(--surface);display:flex;align-items:center;justify-content:center;gap:6px;font:500 14px var(--mono)}
+.r-ctl div button:active,.r-mini button:active{opacity:.6}
+.r-ctl div button small{font:12px var(--sans)}
+.ph .r-skip{height:56px;border-radius:16px;background:var(--accent);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;font:600 17px var(--sans)}
+/* Minimized rest timer */
+.r-mini{position:absolute;left:12px;right:12px;bottom:98px;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--elev);border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,0.4);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+.ph.resting.mini .r-mini{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
+.r-mini .r-open{display:flex;align-items:center;gap:10px;font:500 17px var(--mono);font-variant-numeric:tabular-nums;margin-right:auto}
+.r-mring{width:28px;height:28px;transform:rotate(-90deg)}
+.r-mring circle{fill:none;stroke-width:2.5}
+.r-mini .sm{width:36px;height:32px;border-radius:8px;background:var(--surface);font:500 12px var(--mono);color:var(--tm);display:flex;align-items:center;justify-content:center}
+.r-mini .sm.p{color:var(--tp);font:10px var(--sans)}
+.r-mini .sk{height:32px;padding:0 14px;border-radius:8px;background:var(--accent);color:var(--ink);font:600 13px var(--sans)}
+.r-mini>span{display:flex;gap:8px}
+/* Workout complete */
+.r-fin{justify-content:center;gap:10px;text-align:center;padding-bottom:81px;box-sizing:border-box}
+.r-fin .k{font:500 11px var(--mono);color:var(--accent)}
+.r-fin b{font:700 26px var(--sans)}
+.r-fin p{margin:0;font:400 17px var(--sans);color:var(--tm)}
+.ph .r-fin button{margin-top:28px;height:56px;padding:0 40px;border-radius:16px;background:var(--accent);color:var(--ink);font:600 17px var(--sans)}
+/* Tab bar */
+.ph-tabs{position:absolute;left:0;right:0;bottom:0;z-index:4;pointer-events:none}
+.ph-tabs::before{content:"";display:block;height:32px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,0.96))}
+.ph-tabs div{display:flex;padding:10px 0 30px;background:rgba(0,0,0,0.96)}
+.ph-tabs span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font:500 10px var(--mono);color:var(--td)}
+.ph-tabs span.on{color:var(--accent)}
+.ph-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.ex-card.spring,.ph-bar i,.r-full,.r-mini,.r-fin{transition:none!important}}
 @media (max-width:640px){
   header nav a:not(:last-child){display:none}
   #top{padding-top:32px!important}
@@ -379,184 +435,312 @@ section{scroll-margin-top:16px}
 
 </div>
 <script>
-// Try-it widget: mirrors rep-ios SetCardView / ExerciseBlockView behaviour.
+// Try-it widget: mirrors rep-ios WorkoutScreenView, ExerciseBlockView, SetCardView,
+// RestOverlayView and MinimizedRestTimerView (sizes in iOS points on a 393x852 screen).
 (() => {
-  const root = document.getElementById('demo');
-  if (!root) return;
-  const REST = 120;
-  const LAST = [[70, 8], [70, 7], [70, 6], [70, 6]];
-  const STEP = { reps: 1, w: 2.5 };
-  let sets, pr, field, restTimer, restEnd;
-  let px = null, py = 0, dx = 0, dragging = false, noClickUntil = 0;
+  const demo = document.getElementById('demo');
+  if (!demo) return;
+  const W = 393;
+  const svg = (w, body, extra) => '<svg width="' + w + '" height="' + w + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || '') + '>' + body + '</svg>';
+  const I = {
+    left: svg(14, '<path d="M15 5l-7 7 7 7"/>', ' stroke-width="2.6"'),
+    right: svg(14, '<path d="M9 5l7 7-7 7"/>', ' stroke-width="2.6"'),
+    arrow: svg(22, '<circle cx="12" cy="12" r="9.5"/><path d="M7.5 12h9M13 8.5l3.5 3.5-3.5 3.5"/>', ' stroke-width="1.1"'),
+    pencil: svg(14, '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>', ' stroke-width="2"'),
+    check: (s, w) => svg(s, '<path d="M4.5 12.5l5 5L20 6.5"/>', ' stroke-width="' + w + '"'),
+    minus: svg(16, '<path d="M5 12h14"/>', ' stroke-width="1.8"'),
+    plus: svg(16, '<path d="M12 5v14M5 12h14"/>', ' stroke-width="1.8"'),
+    chevDown: '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="rgba(245,245,247,0.35)"/><path d="M8.5 11.5l5.5 5.5 5.5-5.5" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    dumbbell: svg(26, '<rect x="1.5" y="9" width="3" height="6" rx="1"/><rect x="4.5" y="6.5" width="4" height="11" rx="1.2"/><rect x="15.5" y="6.5" width="4" height="11" rx="1.2"/><rect x="19.5" y="9" width="3" height="6" rx="1"/><path d="M8.5 12h7"/>', ' stroke-width="1.7"'),
+    clock: svg(26, '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/>', ' stroke-width="1.7"'),
+    grid: svg(26, '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>', ' stroke-width="1.7"'),
+    chart: svg(26, '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6.5"/><path d="M16.5 8H20v3.5"/>', ' stroke-width="1.7"'),
+  };
+  const STATUS = '<span>9:41</span><span>' +
+    '<svg width="18" height="12" viewBox="0 0 18 12" fill="#F5F5F7" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>' +
+    '<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.5L5.6 9a3.4 3.4 0 014.8 0zM3.5 6.9a6.5 6.5 0 019 0l-1.5 1.5a4.4 4.4 0 00-6 0zM1 4.4a10 10 0 0114 0l-1.5 1.5a7.9 7.9 0 00-11 0z" fill="#F5F5F7"/></svg>' +
+    '<svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="rgba(245,245,247,0.4)"/><rect x="2" y="2" width="17" height="9" rx="2.5" fill="#F5F5F7"/><path d="M25 4.5v4a2 2 0 000-4z" fill="rgba(245,245,247,0.4)"/></svg></span>';
 
   const fmt = (w) => (w % 1 === 0 ? w.toFixed(0) : w.toFixed(1));
-  const active = () => sets.findIndex((s) => !s.done);
-  const ICON = {
-    minus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>',
-    plus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
-    check: (s) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>',
-  };
+  const clock = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const restLabel = (s) => (s >= 60 ? Math.floor(s / 60) + 'M' + (s % 60 ? ' ' + (s % 60) + 'S' : '') : s + 'S');
+  const seed = () => [
+    { name: 'Barbell Row', muscle: 'BACK', rest: 120, pr: [72.5, 6], sets: [
+      { reps: 8, w: 70, done: true, last: [70, 8] },
+      { reps: 7, w: 70, done: true, last: [70, 7] },
+      { reps: 6, w: 72.5, last: [70, 6] },
+      { reps: 6, w: 72.5, last: [70, 6] },
+    ] },
+    { name: 'Lat Pulldown', muscle: 'BACK', rest: 90, pr: [60, 10], sets: [
+      { reps: 10, w: 55, last: [55, 10] },
+      { reps: 10, w: 55, last: [55, 10] },
+      { reps: 10, w: 55, last: [55, 9] },
+    ] },
+  ];
 
-  function reset() {
-    sets = [
-      { reps: 8, w: 70, done: true },
-      { reps: 7, w: 70, done: true },
-      { reps: 6, w: 72.5, done: false },
-      { reps: 6, w: 72.5, done: false },
-    ];
-    pr = [72.5, 6];
-    field = 'reps';
-    stopRest();
-    render();
+  demo.innerHTML = '<div class="ph">' +
+    '<div class="ph-status" aria-hidden="true">' + STATUS + '</div>' +
+    '<div class="ph-head"><div><div class="ph-live">Live \u00B7 <span data-live></span></div><div class="ph-title">Pull \u00B7 A</div></div>' +
+      '<div class="ph-count"><b data-count></b><span>SETS</span></div></div>' +
+    '<div class="ph-nav" aria-hidden="true"><i data-prev>' + I.left + '</i><span data-exname></span><i data-next>' + I.right + '</i></div>' +
+    '<div class="ph-bar"><i></i></div>' +
+    '<div class="ph-scroll"><div class="ph-list"></div></div>' +
+    '<div class="r-mini"><button type="button" class="r-open" data-r="open" aria-label="Show rest timer">' +
+      '<svg class="r-mring" viewBox="0 0 28 28" aria-hidden="true"><circle class="trk" cx="14" cy="14" r="12.75"/><circle class="arc" cx="14" cy="14" r="12.75"/></svg><span data-rt></span></button>' +
+      '<span><button type="button" class="sm" data-r="-15">\u221215</button><button type="button" class="sm p" data-r="pause" aria-label="Pause"></button><button type="button" class="sm" data-r="15">+15</button></span>' +
+      '<button type="button" class="sk" data-r="skip">Skip \u2192</button></div>' +
+    '<div class="r-full" role="dialog" aria-label="Rest timer">' +
+      '<button type="button" class="r-min" data-r="min" aria-label="Minimize rest timer">' + I.chevDown + '</button>' +
+      '<div class="r-lbl"><span>\u23F1\uFE0F</span><span>Rest</span></div>' +
+      '<div class="r-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><circle class="trk" cx="150" cy="150" r="148.5"/><circle class="arc" cx="150" cy="150" r="148.5"/></svg>' +
+        '<div class="r-time"><b data-rt></b><span data-rof></span></div></div>' +
+      '<div class="r-next"><span>UP NEXT</span><b data-nn></b><span data-ns></span></div>' +
+      '<div class="r-ctl"><div><button type="button" data-r="-15">\u221215s</button><button type="button" data-r="pause"></button><button type="button" data-r="15">+15s</button></div>' +
+        '<button type="button" class="r-skip" data-r="skip">Skip Rest <span>\u2192</span></button></div></div>' +
+    '<div class="r-fin" role="dialog" aria-label="Workout complete"><span class="k">WORKOUT COMPLETE</span><b>Pull \u00B7 A</b><p data-sum></p><button type="button" data-reset>Go again</button></div>' +
+    '<div class="ph-tabs" aria-hidden="true"><div>' +
+      '<span class="on">' + I.dumbbell + 'Workout</span><span>' + I.clock + 'History</span><span>' + I.grid + 'Templates</span><span>' + I.chart + 'Progress</span>' +
+    '</div></div>' +
+    '<p class="ph-sr" aria-live="polite"></p></div>';
+
+  const ph = demo.firstChild;
+  const $ = (s) => ph.querySelector(s);
+  const $$ = (s) => ph.querySelectorAll(s);
+  const list = $('.ph-list');
+  let exs, field, rest, startedAt, z = 1, lastKey = false, finTimer;
+
+  // Scale the 393pt-wide screen to whatever width the frame has.
+  const useZoom = CSS.supports('zoom', '2');
+  const fit = () => {
+    z = demo.clientWidth / W;
+    if (useZoom) ph.style.zoom = z; else ph.style.transform = 'scale(' + z + ')';
+  };
+  new ResizeObserver(fit).observe(demo);
+  fit();
+
+  function activeLoc() {
+    for (let e = 0; e < exs.length; e++) {
+      const s = exs[e].sets.findIndex((x) => !x.done);
+      if (s >= 0) return { e, s };
+    }
+    return null;
   }
 
   function row(s, i) {
-    const pending = !s.done;
-    return '<div class="demo-row' + (s.done ? ' done' : '') + '">' +
-      '<span class="n">' + (i + 1) + '</span>' +
-      '<span class="v">' + s.reps + '<small>reps</small></span>' +
-      '<span class="v">' + fmt(s.w) + '<small>kg</small></span>' +
-      (s.pr ? '<span class="pr">PR</span>' : '') +
-      (pending ? '' : '<span class="ok">' + ICON.check(12) + '</span>') + '</div>';
+    return '<div class="ex-row' + (s.done ? ' done' : '') + '"><span class="n">' + (i + 1) + '</span>' +
+      '<span class="v">' + s.reps + '<small>reps</small></span><span class="v">' + fmt(s.w) + '<small>kg</small></span>' +
+      (s.done ? '<span class="ok">' + I.check(12, 3) + '</span>' : '') + '</div>';
   }
 
-  function card(s, i) {
-    const last = LAST[i];
-    const stepper = (f, label, step, name) =>
-      '<div class="demo-step"><button type="button" data-a="' + f + '" data-d="-1" aria-label="' + name + ' down">' + ICON.minus + '</button>' +
-      '<div>' + label + '<small>\u00B1' + step + '</small></div>' +
-      '<button type="button" data-a="' + f + '" data-d="1" aria-label="' + name + ' up">' + ICON.plus + '</button></div>';
-    return '<div class="demo-card" tabindex="0" aria-label="Set ' + (i + 1) + ', active. Left and right arrow keys change the selected value.">' +
-      '<div class="demo-ch"><span class="act">Set ' + (i + 1) + ' \u00B7 Active</span>' +
-      '<span class="hist"><span>PR ' + fmt(pr[0]) + 'kg \u00D7 ' + pr[1] + '</span><span>LAST ' + fmt(last[0]) + 'kg \u00D7 ' + last[1] + '</span></span></div>' +
-      '<div class="demo-nums">' +
-        '<button type="button" class="demo-col" data-f="reps"><span class="big" data-v="reps"></span><span class="lbl">REPS</span></button>' +
-        '<span class="demo-div"></span>' +
-        '<button type="button" class="demo-col" data-f="w"><span><span class="mid" data-v="w"></span><span class="unit">kg</span></span><span class="lbl">WEIGHT</span></button>' +
+  function card(ex, s, i) {
+    const step = (f, label, inc, name) =>
+      '<div class="ex-step"><button type="button" data-a="' + f + '" data-d="-1" aria-label="' + name + ' down">' + I.minus + '</button>' +
+      '<div>' + label + '<small>\u00B1' + inc + '</small></div>' +
+      '<button type="button" data-a="' + f + '" data-d="1" aria-label="' + name + ' up">' + I.plus + '</button></div>';
+    return '<div class="ex-card" tabindex="0" aria-label="Set ' + (i + 1) + ', active. Left and right arrow keys change the selected value.">' +
+      '<div class="top"><span class="act">Set ' + (i + 1) + ' \u00B7 Active</span><span class="hist">' +
+        '<span>PR ' + fmt(ex.pr[0]) + 'kg \u00D7 ' + ex.pr[1] + '</span><span>LAST ' + fmt(s.last[0]) + 'kg \u00D7 ' + s.last[1] + '</span></span></div>' +
+      '<div class="ex-nums">' +
+        '<button type="button" class="ex-col" data-f="reps"><span class="num"><span class="big" data-v="reps"></span></span><span class="lbl">REPS</span></button>' +
+        '<span class="ex-sep"></span>' +
+        '<button type="button" class="ex-col" data-f="w"><span class="num"><span class="mid" data-v="w"></span><span class="unit">kg</span></span><span class="lbl">WEIGHT</span></button>' +
       '</div>' +
-      '<div class="demo-steps">' + stepper('reps', 'REPS', '1', 'Reps') + stepper('w', 'WEIGHT', '2.5', 'Weight') + '</div>' +
-      '<button type="button" class="demo-go">' + ICON.check(17) + 'Complete Set</button></div>';
+      '<div class="ex-steps">' + step('reps', 'REPS', '1', 'Reps') + step('w', 'WEIGHT', '2.5', 'Weight') + '</div>' +
+      '<button type="button" class="ex-go">' + I.check(19, 2.6) + 'Complete Set</button></div>';
   }
 
   function render() {
-    const a = active();
-    const done = sets.filter((s) => s.done).length;
-    root.innerHTML =
-      '<div class="demo-rest" hidden><span>REST</span><b></b><i></i><button type="button" data-skip>Skip</button></div>' +
-      '<div class="demo-head"><h3>Barbell Row</h3><div class="demo-meta">BACK \u00B7 2M REST</div></div>' +
-      '<div class="demo-dots">' + sets.map((s) => '<span' + (s.done ? ' class="on"' : '') + '></span>').join('') + '<em>' + done + '/' + sets.length + '</em></div>' +
-      '<div class="demo-sets">' + sets.map((s, i) => (i === a ? card(s, i) : row(s, i))).join('') +
-      (a < 0 ? '<div class="demo-fin"><span>ALL ' + sets.length + ' SETS LOGGED</span><button type="button" data-reset>Go again</button></div>' : '') +
-      '</div><p class="demo-sr" aria-live="polite"></p>';
-    if (a >= 0) paint();
-    if (restEnd) tick();
+    const loc = activeLoc();
+    list.innerHTML = exs.map((ex, e) => {
+      const done = ex.sets.filter((s) => s.done).length;
+      const all = done === ex.sets.length;
+      const cur = loc && loc.e === e;
+      return '<section class="ex' + (all ? ' all' : '') + '" data-ex="' + e + '">' +
+        '<div class="ex-h"><div><h3>' + ex.name + '</h3><div class="ex-m">' + ex.muscle + ' \u00B7 ' + restLabel(ex.rest) + ' REST</div></div>' +
+          (all ? '<i style="padding-top:6px">' + I.pencil + '</i>' : cur ? '' : '<i>' + I.arrow + '</i>') + '</div>' +
+        '<div class="ex-dots">' + ex.sets.map((s) => '<span' + (s.done ? ' class="on"' : '') + '></span>').join('') + '<em>' + done + '/' + ex.sets.length + '</em></div>' +
+        '<div class="ex-sets">' + ex.sets.map((s, i) => (cur && i === loc.s ? card(ex, s, i) : row(s, i))).join('') + '</div></section>' +
+        (e < exs.length - 1 ? '<div class="ex-div"></div>' : '');
+    }).join('');
+
+    const total = exs.reduce((n, ex) => n + ex.sets.length, 0);
+    const done = exs.reduce((n, ex) => n + ex.sets.filter((s) => s.done).length, 0);
+    $('[data-count]').textContent = done + '/' + total;
+    $('.ph-bar i').style.width = (done / total) * 100 + '%';
+    const cur = loc ? loc.e : exs.length - 1;
+    $('[data-exname]').textContent = exs[cur].name.toUpperCase();
+    $('[data-prev]').classList.toggle('on', exs.slice(0, cur).some((ex) => ex.sets.some((s) => !s.done)));
+    $('[data-next]').classList.toggle('on', exs.slice(cur + 1).some((ex) => ex.sets.some((s) => !s.done)));
+    if (loc) paint();
   }
 
-  function paint(bump) {
-    const s = sets[active()];
-    const r = root.querySelector('[data-v="reps"]');
-    const w = root.querySelector('[data-v="w"]');
+  // Like SwiftUI's minimumScaleFactor: shrink the number until it fits its column.
+  function fitText(el, size, min) {
+    el.style.fontSize = size + 'px';
+    const col = el.closest('.ex-col');
+    const num = el.parentElement;
+    if (num.scrollWidth > col.clientWidth) el.style.fontSize = Math.max(size * min, size * (col.clientWidth / num.scrollWidth) - 1) + 'px';
+  }
+
+  function paint(bumped) {
+    const loc = activeLoc();
+    const s = exs[loc.e].sets[loc.s];
+    const r = $('[data-v="reps"]');
+    const w = $('[data-v="w"]');
     r.textContent = s.reps;
     w.textContent = fmt(s.w);
-    w.dataset.len = fmt(s.w).length;
-    root.querySelectorAll('.demo-col').forEach((c) => {
-      const on = c.dataset.f === field;
-      c.classList.toggle('on', on);
-      c.setAttribute('aria-pressed', on);
+    fitText(r, 88, 0.7);
+    fitText(w, 64, 0.6);
+    $$('.ex-col').forEach((c) => {
+      c.classList.toggle('on', c.dataset.f === field);
+      c.setAttribute('aria-pressed', c.dataset.f === field);
     });
-    if (bump) {
-      const el = bump === 'reps' ? r : w;
-      el.classList.remove('bump');
-      void el.offsetWidth;
-      el.classList.add('bump');
-    }
+    if (bumped && navigator.vibrate) navigator.vibrate(8);
   }
 
   function adjust(f, dir) {
-    const s = sets[active()];
-    if (!s) return;
+    const loc = activeLoc();
+    if (!loc) return;
+    const s = exs[loc.e].sets[loc.s];
     if (f === 'reps') s.reps = Math.min(99, Math.max(1, s.reps + dir));
-    else s.w = Math.min(500, Math.max(0, s.w + dir * STEP.w));
-    paint(f);
-    if (navigator.vibrate) navigator.vibrate(8);
+    else s.w = Math.min(500, Math.max(0, s.w + dir * 2.5));
+    paint(true);
     say(f === 'reps' ? s.reps + ' reps' : fmt(s.w) + ' kilograms');
   }
 
   function complete() {
-    const i = active();
-    const s = sets[i];
-    if (s.w > pr[0] || (s.w === pr[0] && s.reps > pr[1])) { s.pr = true; pr = [s.w, s.reps]; }
+    const loc = activeLoc();
+    const ex = exs[loc.e];
+    const s = ex.sets[loc.s];
     s.done = true;
     field = 'reps';
-    if (active() >= 0) startRest(); else stopRest();
+    const next = activeLoc();
     render();
-    say('Set ' + (i + 1) + ' logged: ' + s.reps + ' reps at ' + fmt(s.w) + ' kilograms' + (s.pr ? '. New PR!' : ''));
-    const next = root.querySelector('.demo-card, [data-reset]');
-    if (next && root.contains(document.activeElement) === false && lastInputWasKey) next.focus();
+    say('Set ' + (loc.s + 1) + ' logged: ' + s.reps + ' reps at ' + fmt(s.w) + ' kilograms.');
+    if (next && next.e !== loc.e) scrollToEx(next.e);
+    if (next) startRest(ex.rest);
+    else finTimer = setTimeout(finish, 300);
   }
 
-  function say(t) { const p = root.querySelector('.demo-sr'); if (p) p.textContent = t; }
-
-  function startRest() {
-    restEnd = Date.now() + REST * 1000;
-    clearInterval(restTimer);
-    restTimer = setInterval(tick, 250);
-  }
-  function stopRest() {
-    restEnd = null;
-    clearInterval(restTimer);
-    const bar = root.querySelector('.demo-rest');
-    if (bar) bar.hidden = true;
-  }
-  function tick() {
-    const left = Math.max(0, Math.ceil((restEnd - Date.now()) / 1000));
-    const bar = root.querySelector('.demo-rest');
-    if (!bar) return;
-    bar.hidden = false;
-    bar.querySelector('b').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
-    bar.querySelector('i').style.setProperty('--p', left / REST);
-    if (!left) stopRest();
+  function scrollToEx(e) {
+    const el = list.querySelector('[data-ex="' + e + '"]');
+    $('.ph-scroll').scrollTo({ top: el.offsetTop, behavior: 'smooth' });
   }
 
-  let lastInputWasKey = false;
-  root.addEventListener('keydown', (e) => {
-    lastInputWasKey = true;
-    if (!e.target.classList.contains('demo-card')) return;
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+  function finish() {
+    const sets = exs.flatMap((ex) => ex.sets);
+    const vol = sets.reduce((n, s) => n + s.reps * s.w, 0);
+    $('[data-sum]').textContent = sets.length + ' sets \u00B7 ' + vol.toLocaleString('en-US') + ' kg volume';
+    ph.classList.add('finished');
+    if (lastKey) $('[data-reset]').focus();
+  }
+
+  // Rest timer (WorkoutManager.startRest / adjustRest / togglePause / skipRest).
+  function startRest(sec) {
+    rest = { left: sec, total: sec, paused: false };
+    const loc = activeLoc();
+    const s = exs[loc.e].sets[loc.s];
+    $('[data-nn]').textContent = exs[loc.e].name;
+    $('[data-ns]').textContent = s.reps + ' reps \u00B7 ' + fmt(s.w) + ' kg';
+    ph.classList.remove('mini');
+    ph.classList.add('resting');
+    paintRest(true);
+    if (lastKey) $('.r-skip').focus();
+  }
+  function endRest() {
+    rest = null;
+    ph.classList.remove('resting', 'mini');
+    if (lastKey) { const c = $('.ex-card'); if (c) c.focus(); }
+  }
+  function paintRest(instant) {
+    if (!rest) return;
+    const p = rest.left / rest.total;
+    $$('[data-rt]').forEach((el) => (el.textContent = clock(rest.left)));
+    $('[data-rof]').textContent = 'of ' + clock(rest.total);
+    $$('.r-ring .arc, .r-mring .arc').forEach((c) => {
+      const len = 2 * Math.PI * c.r.baseVal.value;
+      if (instant) c.style.transition = 'none';
+      c.style.strokeDasharray = p * len + ' ' + len;
+      if (instant) { void c.getBoundingClientRect(); c.style.transition = ''; }
+    });
+    $$('[data-r="pause"]').forEach((b) => {
+      const mini = b.classList.contains('sm');
+      b.innerHTML = rest.paused ? (mini ? '\u25B6' : '<small>\u25B6</small>Resume') : (mini ? '\u275A\u275A' : '<small>\u275A\u275A</small>Pause');
+      b.setAttribute('aria-label', rest.paused ? 'Resume' : 'Pause');
+    });
+  }
+
+  setInterval(() => {
+    const t = Math.floor((Date.now() - startedAt) / 1000);
+    $('[data-live]').textContent = clock(t);
+    if (rest && !rest.paused) {
+      rest.left -= 1;
+      if (rest.left <= 0) endRest(); else paintRest();
+    }
+  }, 1000);
+
+  function say(t) { $('.ph-sr').textContent = t; }
+
+  function reset() {
+    exs = seed();
+    field = 'reps';
+    rest = null;
+    clearTimeout(finTimer);
+    startedAt = Date.now() - 14 * 60 * 1000 - 12 * 1000;
+    ph.classList.remove('resting', 'mini', 'finished');
+    $('[data-live]').textContent = clock(14 * 60 + 12);
+    render();
+    $('.ph-scroll').scrollTop = 0;
+  }
+
+  ph.addEventListener('keydown', (e) => {
+    lastKey = true;
+    if (e.target.classList.contains('ex-card') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
       e.preventDefault();
       adjust(field, e.key === 'ArrowRight' ? 1 : -1);
     }
   });
 
-  root.addEventListener('click', (e) => {
+  let noClickUntil = 0;
+  ph.addEventListener('click', (e) => {
     if (performance.now() < noClickUntil) return;
     const b = e.target.closest('button');
     if (!b) return;
+    const r = b.dataset.r;
     if (b.dataset.f) { field = b.dataset.f; paint(); }
     else if (b.dataset.a) adjust(b.dataset.a, Number(b.dataset.d));
-    else if (b.classList.contains('demo-go')) complete();
-    else if ('skip' in b.dataset) stopRest();
-    else if ('reset' in b.dataset) { reset(); const c = root.querySelector('.demo-card'); if (lastInputWasKey && c) c.focus(); }
+    else if (b.classList.contains('ex-go')) complete();
+    else if (r === 'skip') endRest();
+    else if (r === 'min') ph.classList.add('mini');
+    else if (r === 'open') ph.classList.remove('mini');
+    else if (r === 'pause') { rest.paused = !rest.paused; paintRest(); }
+    else if (r === '15' || r === '-15') {
+      const d = Number(r);
+      rest.left = Math.max(1, rest.left + d);
+      rest.total = Math.max(1, rest.total + d);
+      paintRest();
+    } else if ('reset' in b.dataset) { reset(); if (lastKey) $('.ex-card').focus(); }
   });
 
-  // Swipe: same feel as the SwiftUI DragGesture (20pt to start, card follows at 0.3x, 40pt to count).
-  root.addEventListener('pointerdown', (e) => {
-    lastInputWasKey = false;
-    if (e.button > 0 || !e.target.closest('.demo-card')) return;
+  // Swipe = SetCardView's DragGesture: starts after 20pt, card follows at 0.3x, 40pt counts as a step.
+  let px = null, py = 0, dx = 0, dragging = false;
+  ph.addEventListener('pointerdown', (e) => {
+    lastKey = false;
+    if (e.button > 0 || !e.target.closest('.ex-card')) return;
     px = e.clientX; py = e.clientY; dx = 0; dragging = false;
   });
-  root.addEventListener('pointermove', (e) => {
+  ph.addEventListener('pointermove', (e) => {
     if (px === null) return;
-    const c = root.querySelector('.demo-card');
-    dx = e.clientX - px;
-    const dy = e.clientY - py;
+    const c = $('.ex-card');
+    dx = (e.clientX - px) / z;
+    const dy = (e.clientY - py) / z;
     if (!dragging) {
       if (Math.abs(dy) > 20 && Math.abs(dy) > Math.abs(dx)) { px = null; return; }
       if (Math.abs(dx) < 20) return;
       dragging = true;
       try { c.setPointerCapture(e.pointerId); } catch (_) {}
       c.classList.remove('spring');
-      c.classList.add('dragging');
+      c.classList.add('drag');
     }
     c.style.transform = 'translateX(' + dx * 0.3 + 'px)';
   });
@@ -566,17 +750,17 @@ section{scroll-margin-top:16px}
     if (!dragging) return;
     dragging = false;
     noClickUntil = performance.now() + 80;
-    const c = root.querySelector('.demo-card');
+    const c = $('.ex-card');
     if (e.type === 'pointerup') {
       const dir = dx > 40 ? 1 : dx < -40 ? -1 : 0;
       if (dir) adjust(field, dir);
     }
-    c.classList.remove('dragging');
+    c.classList.remove('drag');
     c.classList.add('spring');
     c.style.transform = '';
   };
-  root.addEventListener('pointerup', end);
-  root.addEventListener('pointercancel', end);
+  ph.addEventListener('pointerup', end);
+  ph.addEventListener('pointercancel', end);
 
   reset();
 })();
