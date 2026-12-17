@@ -46,6 +46,76 @@ img{max-width:100%}
 .beta.done{align-items:center;text-align:center}
 @media (max-width:640px){.beta{padding:24px 20px;border-radius:20px}}
 section{scroll-margin-top:16px}
+/* Try-it widget: web port of the iOS ExerciseBlockView + SetCardView */
+.try{display:flex;flex-wrap:wrap;gap:64px;align-items:center;margin-top:56px}
+.try-copy{flex:1 1 360px;min-width:0}
+.try-copy p{margin:0;font-size:18px;line-height:1.6;color:rgba(245,245,247,0.65);max-width:460px}
+.try-copy ul{margin:24px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font:400 14px ui-monospace,"SF Mono",SFMono-Regular,"JetBrains Mono",Menlo,monospace;color:rgba(245,245,247,0.75)}
+.try-copy kbd{font:inherit;color:#D4FF3A}
+.try-stage{flex:0 1 380px;margin:0 auto;position:relative;width:100%;max-width:380px}
+.try-note{position:absolute;top:-46px;right:-18px;transform:rotate(6deg);font:700 30px/1 Caveat,cursive;color:#D4FF3A;white-space:nowrap;pointer-events:none}
+.demo{--accent:#D4FF3A;--ink:#0A0A0A;--elev:#1C1D21;--hair:rgba(255,255,255,0.07);--tp:#F5F5F7;--tm:rgba(245,245,247,0.55);--td:rgba(245,245,247,0.35);--mono:ui-monospace,"SF Mono",SFMono-Regular,"JetBrains Mono",Menlo,monospace;
+  background:#000;border:10px solid #1C1D21;border-radius:44px;padding:14px 0 8px;overflow:hidden;color:var(--tp);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
+.demo button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.demo button:focus-visible,.demo [tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.demo-rest{margin:0 16px 4px;display:flex;align-items:center;gap:12px;background:var(--elev);border-radius:16px;padding:10px 14px;font:500 12px var(--mono);letter-spacing:.06em;color:var(--tm)}
+.demo-rest[hidden]{display:none}
+.demo-rest b{font:300 20px -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;color:var(--accent);letter-spacing:0;min-width:44px}
+.demo-rest i{flex:1;height:3px;border-radius:2px;background:var(--hair);overflow:hidden;position:relative}
+.demo-rest i::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,1))}
+.demo-rest button{color:var(--tp);font:600 13px var(--mono)}
+.demo-head{padding:20px 20px 12px}
+.demo-head h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.demo-meta{margin-top:4px;font:400 11px var(--mono);color:var(--td)}
+.demo-dots{display:flex;align-items:center;gap:6px;padding:0 20px 16px;font:400 11px var(--mono);color:var(--tm)}
+.demo-dots span{width:6px;height:6px;border-radius:50%;background:var(--hair);transition:background .25s}
+.demo-dots span.on{background:var(--accent)}
+.demo-dots em{font-style:normal;margin-left:4px}
+.demo-sets{padding-bottom:16px}
+.demo-row{display:flex;align-items:center;width:100%;padding:12px 20px;box-sizing:border-box;opacity:.55;text-align:left}
+.demo-row.done{opacity:.45}
+.demo-row .n{width:32px;font:500 14px var(--mono)}
+.demo-row .v{flex:1;font-size:14px;font-weight:500}
+.demo-row .v small{font:400 11px var(--mono);color:var(--tm);margin-left:3px}
+.demo-row .ok{width:12px;height:12px;color:rgba(245,245,247,0.9)}
+.demo-row .pr{font:700 9px var(--mono);color:var(--ink);background:var(--accent);border-radius:999px;padding:2px 6px;margin-right:8px}
+.demo-card{margin:8px 16px;background:var(--elev);border-radius:24px;box-shadow:0 0 0 1.5px rgba(212,255,58,0.5),0 8px 24px rgba(212,255,58,0.08);touch-action:pan-y;cursor:grab;will-change:transform;animation:demo-in .32s cubic-bezier(.2,.9,.3,1.2)}
+.demo-card.dragging{cursor:grabbing}
+.demo-card.spring{transition:transform .38s cubic-bezier(.34,1.56,.64,1)}
+@keyframes demo-in{from{opacity:0;transform:scale(.96)}}
+.demo-ch{display:flex;justify-content:space-between;align-items:flex-start;padding:20px 20px 16px;font:500 11px var(--mono)}
+.demo-ch .act{display:flex;align-items:center;gap:4px;color:var(--accent)}
+.demo-ch .act::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.demo-ch .hist{text-align:right;display:flex;flex-direction:column;gap:2px}
+.demo-ch .hist span:first-child{color:var(--accent)}
+.demo-ch .hist span+span{color:var(--td);font-weight:400}
+.demo-nums{display:flex;align-items:center;padding:0 20px 16px}
+.demo-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--tp);border-radius:16px;padding:4px 0}
+.demo-col .big{font-size:88px;font-weight:200;line-height:1;letter-spacing:-.02em;display:inline-block}
+.demo-col .mid{font-size:64px;font-weight:200;line-height:1.1;letter-spacing:-.02em;display:inline-block}
+.demo-col .unit{font-size:22px;color:var(--td);margin-left:2px}
+.demo-col .lbl{font:400 11px var(--mono);color:var(--tm)}
+.demo-col.on .big,.demo-col.on .mid,.demo-col.on .unit,.demo-col.on .lbl{color:var(--accent)}
+.demo-col .bump{animation:demo-bump .22s ease-out}
+@keyframes demo-bump{40%{transform:scale(1.08)}}
+.demo-div{width:1px;height:64px;background:var(--hair)}
+.demo-steps{display:flex;gap:12px;padding:0 20px 16px}
+.demo-step{flex:1;display:flex;align-items:center;justify-content:center;gap:10px}
+.demo-step button{width:40px;height:40px;border-radius:50%;background:var(--elev);box-shadow:inset 0 0 0 1px var(--hair);display:inline-flex;align-items:center;justify-content:center;transition:transform .1s}
+.demo-step button:active{transform:scale(.92)}
+.demo-step div{min-width:44px;text-align:center;display:flex;flex-direction:column;gap:1px;font:500 10px var(--mono);color:var(--tm)}
+.demo-step div small{font:400 9px var(--mono);color:var(--td)}
+.demo-go{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 40px);height:60px;margin:0 20px 20px;border-radius:16px;background:var(--accent)!important;color:var(--ink)!important;font-size:17px!important;font-weight:600!important;transition:transform .1s}
+.demo-go:active{transform:scale(.98)}
+.demo-fin{margin:8px 16px;padding:22px 20px;border-radius:24px;background:var(--elev);display:flex;align-items:center;justify-content:space-between;gap:12px;font:500 12px var(--mono);letter-spacing:.06em;color:var(--accent)}
+.demo-fin button{color:var(--tp);font:600 14px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.18)}
+.demo-col .mid[data-len="4"]{font-size:52px}
+.demo-col .mid[data-len="5"]{font-size:44px}
+@media (max-width:400px){.demo-col .big{font-size:72px}.demo-col .mid{font-size:50px}.demo-col .mid[data-len="4"]{font-size:42px}.demo-col .mid[data-len="5"]{font-size:36px}.demo-col .unit{font-size:18px}.demo-steps{gap:4px;padding:0 12px 16px}.demo-step{gap:6px}.demo-step button{width:36px;height:36px}.demo-step div{min-width:38px}.demo-go{width:calc(100% - 24px);margin:0 12px 16px}.demo{border-width:7px;border-radius:36px}.demo-card{margin:8px}.demo-ch{padding:16px 14px 12px;font-size:10px;white-space:nowrap}.demo-nums{padding:0 8px 12px}.demo-head,.demo-dots{padding-left:16px;padding-right:16px}.demo-row{padding-left:16px;padding-right:16px}.demo-step div{min-width:34px;font-size:9px}}
+.demo-col>span:first-child{white-space:nowrap}
+@media (max-width:340px){.demo-steps{gap:2px;padding:0 6px 14px}.demo-step{gap:3px}.demo-step button{width:32px;height:32px}.demo-step div{min-width:30px;font-size:8px}.demo-col .big{font-size:60px}.demo-col .mid{font-size:42px}.demo-col .mid[data-len="4"]{font-size:36px}.demo-col .mid[data-len="5"]{font-size:30px}}
+.demo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.demo-card,.demo-col .bump{animation:none}.demo-card.spring{transition:none}}
 @media (max-width:640px){
   header nav a:not(:last-child){display:none}
   #top{padding-top:32px!important}
@@ -55,6 +125,8 @@ section{scroll-margin-top:16px}
   #download>div{padding:96px 24px!important}
   #download div[aria-hidden]{left:auto!important;right:0;top:-70px!important}
   #watch span[style*="Caveat"]{right:-20px!important}
+  .try{gap:72px}
+  .try-note{right:6px;top:-42px;font-size:26px}
   #coach img[src$="coach-applied.png"]{display:none}
   #coach div:has(>img[src$="coach-applied.png"]){display:none}
   #coach div:has(>img[src$="coach-prompt.png"]){width:min(280px,78vw)!important}
@@ -98,6 +170,22 @@ section{scroll-margin-top:16px}
 <section id="log" style="position: relative; background: #000; border-top: 1px solid rgba(255,255,255,0.07)">
   <div style="max-width: 1200px; margin: 0 auto; padding: 120px 32px 120px">
     <h2 style="margin: 0; font-size: clamp(36px, 6vw, 56px); line-height: 1.04; font-weight: 800; letter-spacing: -0.018em">Built for the gym floor.<br><span style="color: #D4FF3A">Not the spreadsheet.</span></h2>
+    <div class="try">
+      <div class="try-copy">
+        <p style="margin: 0 0 20px; font: 500 14px ui-monospace, &quot;SF Mono&quot;, SFMono-Regular, &quot;JetBrains Mono&quot;, Menlo, monospace; color: #D4FF3A">Try it right here</p>
+        <p>This is the set card from the app. Two sets of Barbell Row are in the bag. Set 3 is yours.</p>
+        <ul>
+          <li>— <kbd>Tap</kbd> reps or weight to pick what you're changing</li>
+          <li>— <kbd>Swipe</kbd> the card left or right to nudge it</li>
+          <li>— Or use the <kbd>±</kbd> steppers</li>
+          <li>— <kbd>Complete Set</kbd> logs it and starts your rest</li>
+        </ul>
+      </div>
+      <div class="try-stage">
+        <span class="try-note" aria-hidden="true">go on, swipe it!</span>
+        <div class="demo" id="demo" role="group" aria-label="Interactive demo of the Rep set logger"></div>
+      </div>
+    </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 56px">
       <div style="background: #0E0E0F; border: 1px solid rgba(255,255,255,0.07); border-radius: 24px; padding: 30px; display: flex; flex-direction: column; gap: 12px">
         <span style="font: 500 13px ui-monospace, &quot;SF Mono&quot;, SFMono-Regular, &quot;JetBrains Mono&quot;, Menlo, monospace; letter-spacing: 0.08em; color: #D4FF3A">LOG SETS FAST</span>
@@ -291,6 +379,208 @@ section{scroll-margin-top:16px}
 
 </div>
 <script>
+// Try-it widget: mirrors rep-ios SetCardView / ExerciseBlockView behaviour.
+(() => {
+  const root = document.getElementById('demo');
+  if (!root) return;
+  const REST = 120;
+  const LAST = [[70, 8], [70, 7], [70, 6], [70, 6]];
+  const STEP = { reps: 1, w: 2.5 };
+  let sets, pr, field, restTimer, restEnd;
+  let px = null, py = 0, dx = 0, dragging = false, noClickUntil = 0;
+
+  const fmt = (w) => (w % 1 === 0 ? w.toFixed(0) : w.toFixed(1));
+  const active = () => sets.findIndex((s) => !s.done);
+  const ICON = {
+    minus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>',
+    plus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    check: (s) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>',
+  };
+
+  function reset() {
+    sets = [
+      { reps: 8, w: 70, done: true },
+      { reps: 7, w: 70, done: true },
+      { reps: 6, w: 72.5, done: false },
+      { reps: 6, w: 72.5, done: false },
+    ];
+    pr = [72.5, 6];
+    field = 'reps';
+    stopRest();
+    render();
+  }
+
+  function row(s, i) {
+    const pending = !s.done;
+    return '<div class="demo-row' + (s.done ? ' done' : '') + '">' +
+      '<span class="n">' + (i + 1) + '</span>' +
+      '<span class="v">' + s.reps + '<small>reps</small></span>' +
+      '<span class="v">' + fmt(s.w) + '<small>kg</small></span>' +
+      (s.pr ? '<span class="pr">PR</span>' : '') +
+      (pending ? '' : '<span class="ok">' + ICON.check(12) + '</span>') + '</div>';
+  }
+
+  function card(s, i) {
+    const last = LAST[i];
+    const stepper = (f, label, step, name) =>
+      '<div class="demo-step"><button type="button" data-a="' + f + '" data-d="-1" aria-label="' + name + ' down">' + ICON.minus + '</button>' +
+      '<div>' + label + '<small>\u00B1' + step + '</small></div>' +
+      '<button type="button" data-a="' + f + '" data-d="1" aria-label="' + name + ' up">' + ICON.plus + '</button></div>';
+    return '<div class="demo-card" tabindex="0" aria-label="Set ' + (i + 1) + ', active. Left and right arrow keys change the selected value.">' +
+      '<div class="demo-ch"><span class="act">Set ' + (i + 1) + ' \u00B7 Active</span>' +
+      '<span class="hist"><span>PR ' + fmt(pr[0]) + 'kg \u00D7 ' + pr[1] + '</span><span>LAST ' + fmt(last[0]) + 'kg \u00D7 ' + last[1] + '</span></span></div>' +
+      '<div class="demo-nums">' +
+        '<button type="button" class="demo-col" data-f="reps"><span class="big" data-v="reps"></span><span class="lbl">REPS</span></button>' +
+        '<span class="demo-div"></span>' +
+        '<button type="button" class="demo-col" data-f="w"><span><span class="mid" data-v="w"></span><span class="unit">kg</span></span><span class="lbl">WEIGHT</span></button>' +
+      '</div>' +
+      '<div class="demo-steps">' + stepper('reps', 'REPS', '1', 'Reps') + stepper('w', 'WEIGHT', '2.5', 'Weight') + '</div>' +
+      '<button type="button" class="demo-go">' + ICON.check(17) + 'Complete Set</button></div>';
+  }
+
+  function render() {
+    const a = active();
+    const done = sets.filter((s) => s.done).length;
+    root.innerHTML =
+      '<div class="demo-rest" hidden><span>REST</span><b></b><i></i><button type="button" data-skip>Skip</button></div>' +
+      '<div class="demo-head"><h3>Barbell Row</h3><div class="demo-meta">BACK \u00B7 2M REST</div></div>' +
+      '<div class="demo-dots">' + sets.map((s) => '<span' + (s.done ? ' class="on"' : '') + '></span>').join('') + '<em>' + done + '/' + sets.length + '</em></div>' +
+      '<div class="demo-sets">' + sets.map((s, i) => (i === a ? card(s, i) : row(s, i))).join('') +
+      (a < 0 ? '<div class="demo-fin"><span>ALL ' + sets.length + ' SETS LOGGED</span><button type="button" data-reset>Go again</button></div>' : '') +
+      '</div><p class="demo-sr" aria-live="polite"></p>';
+    if (a >= 0) paint();
+    if (restEnd) tick();
+  }
+
+  function paint(bump) {
+    const s = sets[active()];
+    const r = root.querySelector('[data-v="reps"]');
+    const w = root.querySelector('[data-v="w"]');
+    r.textContent = s.reps;
+    w.textContent = fmt(s.w);
+    w.dataset.len = fmt(s.w).length;
+    root.querySelectorAll('.demo-col').forEach((c) => {
+      const on = c.dataset.f === field;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on);
+    });
+    if (bump) {
+      const el = bump === 'reps' ? r : w;
+      el.classList.remove('bump');
+      void el.offsetWidth;
+      el.classList.add('bump');
+    }
+  }
+
+  function adjust(f, dir) {
+    const s = sets[active()];
+    if (!s) return;
+    if (f === 'reps') s.reps = Math.min(99, Math.max(1, s.reps + dir));
+    else s.w = Math.min(500, Math.max(0, s.w + dir * STEP.w));
+    paint(f);
+    if (navigator.vibrate) navigator.vibrate(8);
+    say(f === 'reps' ? s.reps + ' reps' : fmt(s.w) + ' kilograms');
+  }
+
+  function complete() {
+    const i = active();
+    const s = sets[i];
+    if (s.w > pr[0] || (s.w === pr[0] && s.reps > pr[1])) { s.pr = true; pr = [s.w, s.reps]; }
+    s.done = true;
+    field = 'reps';
+    if (active() >= 0) startRest(); else stopRest();
+    render();
+    say('Set ' + (i + 1) + ' logged: ' + s.reps + ' reps at ' + fmt(s.w) + ' kilograms' + (s.pr ? '. New PR!' : ''));
+    const next = root.querySelector('.demo-card, [data-reset]');
+    if (next && root.contains(document.activeElement) === false && lastInputWasKey) next.focus();
+  }
+
+  function say(t) { const p = root.querySelector('.demo-sr'); if (p) p.textContent = t; }
+
+  function startRest() {
+    restEnd = Date.now() + REST * 1000;
+    clearInterval(restTimer);
+    restTimer = setInterval(tick, 250);
+  }
+  function stopRest() {
+    restEnd = null;
+    clearInterval(restTimer);
+    const bar = root.querySelector('.demo-rest');
+    if (bar) bar.hidden = true;
+  }
+  function tick() {
+    const left = Math.max(0, Math.ceil((restEnd - Date.now()) / 1000));
+    const bar = root.querySelector('.demo-rest');
+    if (!bar) return;
+    bar.hidden = false;
+    bar.querySelector('b').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+    bar.querySelector('i').style.setProperty('--p', left / REST);
+    if (!left) stopRest();
+  }
+
+  let lastInputWasKey = false;
+  root.addEventListener('keydown', (e) => {
+    lastInputWasKey = true;
+    if (!e.target.classList.contains('demo-card')) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      adjust(field, e.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+
+  root.addEventListener('click', (e) => {
+    if (performance.now() < noClickUntil) return;
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.f) { field = b.dataset.f; paint(); }
+    else if (b.dataset.a) adjust(b.dataset.a, Number(b.dataset.d));
+    else if (b.classList.contains('demo-go')) complete();
+    else if ('skip' in b.dataset) stopRest();
+    else if ('reset' in b.dataset) { reset(); const c = root.querySelector('.demo-card'); if (lastInputWasKey && c) c.focus(); }
+  });
+
+  // Swipe: same feel as the SwiftUI DragGesture (20pt to start, card follows at 0.3x, 40pt to count).
+  root.addEventListener('pointerdown', (e) => {
+    lastInputWasKey = false;
+    if (e.button > 0 || !e.target.closest('.demo-card')) return;
+    px = e.clientX; py = e.clientY; dx = 0; dragging = false;
+  });
+  root.addEventListener('pointermove', (e) => {
+    if (px === null) return;
+    const c = root.querySelector('.demo-card');
+    dx = e.clientX - px;
+    const dy = e.clientY - py;
+    if (!dragging) {
+      if (Math.abs(dy) > 20 && Math.abs(dy) > Math.abs(dx)) { px = null; return; }
+      if (Math.abs(dx) < 20) return;
+      dragging = true;
+      try { c.setPointerCapture(e.pointerId); } catch (_) {}
+      c.classList.remove('spring');
+      c.classList.add('dragging');
+    }
+    c.style.transform = 'translateX(' + dx * 0.3 + 'px)';
+  });
+  const end = (e) => {
+    if (px === null) return;
+    px = null;
+    if (!dragging) return;
+    dragging = false;
+    noClickUntil = performance.now() + 80;
+    const c = root.querySelector('.demo-card');
+    if (e.type === 'pointerup') {
+      const dir = dx > 40 ? 1 : dx < -40 ? -1 : 0;
+      if (dir) adjust(field, dir);
+    }
+    c.classList.remove('dragging');
+    c.classList.add('spring');
+    c.style.transform = '';
+  };
+  root.addEventListener('pointerup', end);
+  root.addEventListener('pointercancel', end);
+
+  reset();
+})();
+
 (() => {
   const API = 'https://rep-api-dev-yy5bndv5la-ew.a.run.app/beta-signups';
   const form = document.getElementById('beta');
