@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rep FTW · Clearly another workout tracking app.</title>
-<meta name="description" content="Log every set. Beat every PR. A workout tracker for iPhone, Apple Watch and Android that gets out of your way so you can lift.">
+<meta name="description" content="Log every set. Beat every PR. A workout tracker for iOS and Android that gets out of your way so you can lift.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Rep FTW · Clearly another workout tracking app.">
-<meta property="og:description" content="Log every set. Beat every PR. For iPhone, Apple Watch and Android.">
+<meta property="og:description" content="Log every set. Beat every PR. For iOS and Android.">
 <meta property="og:image" content="https://pedroknup.github.io/rep-ftw/img/session.png">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -178,6 +178,9 @@ section{scroll-margin-top:16px}
   #top>div:last-child>div{width:min(300px,80vw)!important;margin-bottom:0!important}
   #top>div:last-child>div:not(:nth-child(2)){display:none}
   #log>div,#watch>div,#progress>div,#templates>div,#coach>div{padding-top:80px!important;padding-bottom:80px!important}
+  .watch-groups,.watch-row{justify-content:center}
+  .watch-group{align-items:center}
+  .wear-face{width:190px!important;height:190px!important}
   #download>div{padding:96px 24px!important}
   #download div[aria-hidden]{left:auto!important;right:0;top:-70px!important}
   .try{gap:72px}
@@ -208,7 +211,7 @@ section{scroll-margin-top:16px}
   <p style="margin: 0; font: 400 15px ui-monospace, &quot;SF Mono&quot;, SFMono-Regular, &quot;JetBrains Mono&quot;, Menlo, monospace; color: rgba(245,245,247,0.6)">Log every set. Beat every PR.</p>
   <div style="width: 48px; height: 4px; background: #D4FF3A; margin: 28px 0 32px"></div>
   <h1 style="margin: 0; font-size: clamp(44px, 9vw, 88px); line-height: 1; font-weight: 800; letter-spacing: -0.022em">Clearly another<br><span style="color: #D4FF3A">workout tracking app.</span></h1>
-  <p style="margin: 28px 0 0; font-size: 20px; line-height: 1.5; color: rgba(245,245,247,0.65); max-width: 560px">We know. But this one gets out of your way so you can lift. Big numbers, few taps, and no wrestling with tiny input boxes between sets. For iPhone, Apple Watch and Android.</p>
+  <p style="margin: 28px 0 0; font-size: 20px; line-height: 1.5; color: rgba(245,245,247,0.65); max-width: 560px">We know. But this one gets out of your way so you can lift. Big numbers, few taps, and no wrestling with tiny input boxes between sets. For iOS and Android.</p>
   <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px">
     <a href="#beta" style="background: #D4FF3A; color: #0A0A0A; font-weight: 700; font-size: 17px; padding: 18px 30px; border-radius: 18px">Start lifting →</a>
     <a href="#log" style="font-weight: 600; font-size: 17px; padding: 18px 30px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.18)">See how it works</a>
@@ -267,17 +270,17 @@ section{scroll-margin-top:16px}
     <p style="margin: 0 0 20px; font: 500 14px ui-monospace, &quot;SF Mono&quot;, SFMono-Regular, &quot;JetBrains Mono&quot;, Menlo, monospace; color: #D4FF3A">On your wrist</p>
     <h2 style="margin: 0; font-size: clamp(36px, 6vw, 56px); line-height: 1.04; font-weight: 800; letter-spacing: -0.018em">Log from your wrist.<br><span style="color: #D4FF3A">Phone stays in your pocket.</span></h2>
     <p style="margin: 24px 0 0; font-size: 18px; line-height: 1.6; color: rgba(245,245,247,0.65); max-width: 560px">Pick a template, punch in reps and weight, tap the check. The rest timer counts down on your wrist and tells you what's next.</p>
-    <div style="display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-end; margin-top: 64px">
-      <div style="display: flex; flex-direction: column; gap: 24px">
-        <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end">
+    <div class="watch-groups" style="display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-end; margin-top: 64px">
+      <div class="watch-group" style="display: flex; flex-direction: column; gap: 24px">
+        <div class="watch-row" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end">
           <div style="position: relative; width: 190px"><div style="position: absolute; right: -7px; top: 52px; width: 6px; height: 34px; border-radius: 3px; background: #2A2B30"></div><div style="border-radius: 52px; border: 11px solid #1C1D21; overflow: hidden; background: #000"><img src="img/watch-start.png" loading="lazy" decoding="async" alt="Apple Watch: Start workout, list of templates" style="display: block; width: 100%; aspect-ratio: 416 / 496"></div></div>
           <div style="position: relative; width: 190px"><div style="position: absolute; right: -7px; top: 52px; width: 6px; height: 34px; border-radius: 3px; background: #2A2B30"></div><div style="border-radius: 52px; border: 11px solid #1C1D21; overflow: hidden; background: #000"><img src="img/watch-set.png" loading="lazy" decoding="async" alt="Apple Watch: Bench Press set 1 of 4, 8 reps at 80 kg" style="display: block; width: 100%; aspect-ratio: 416 / 496"></div></div>
           <div style="position: relative; width: 190px"><div style="position: absolute; right: -7px; top: 52px; width: 6px; height: 34px; border-radius: 3px; background: #2A2B30"></div><div style="border-radius: 52px; border: 11px solid #1C1D21; overflow: hidden; background: #000"><img src="img/watch-rest.png" loading="lazy" decoding="async" alt="Apple Watch: rest timer at 2:56, next Bench Press 8 by 80" style="display: block; width: 100%; aspect-ratio: 416 / 496"></div></div>
         </div>
         <span style="font: 500 12px ui-monospace, &quot;SF Mono&quot;, SFMono-Regular, &quot;JetBrains Mono&quot;, Menlo, monospace; letter-spacing: 0.1em; color: rgba(245,245,247,0.6)">APPLE WATCH</span>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 24px; position: relative">
-        <div style="width: 236px; height: 236px; border-radius: 50%; border: 12px solid #1C1D21; background: #000; box-sizing: border-box; overflow: hidden"><img src="img/wear-rest.png" loading="lazy" decoding="async" alt="Wear OS: rest timer at 2:56, next Bench Press 8 by 80" style="display: block; width: 100%; height: 100%"></div>
+      <div class="watch-group" style="display: flex; flex-direction: column; gap: 24px; position: relative">
+        <div class="wear-face" style="width: 236px; height: 236px; border-radius: 50%; border: 12px solid #1C1D21; background: #000; box-sizing: border-box; overflow: hidden"><img src="img/wear-rest.png" loading="lazy" decoding="async" alt="Wear OS: rest timer at 2:56, next Bench Press 8 by 80" style="display: block; width: 100%; height: 100%"></div>
         <span style="font: 500 12px ui-monospace, &quot;SF Mono&quot;, SFMono-Regular, &quot;JetBrains Mono&quot;, Menlo, monospace; letter-spacing: 0.1em; color: rgba(245,245,247,0.6)">WEAR OS</span>
       </div>
     </div>
