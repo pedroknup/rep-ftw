@@ -4,7 +4,7 @@ html{background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMac
 body{margin:0}
 main{max-width:720px;margin:0 auto;padding:56px 24px 96px}
 .mono{font-family:ui-monospace,"JetBrains Mono",SFMono-Regular,Menlo,monospace}
-.brand{display:inline-flex;gap:.4em;font:700 15px/1 ui-monospace,"JetBrains Mono",Menlo,monospace;letter-spacing:.08em;text-decoration:none;color:var(--text)}
+.brand{display:inline-block;font:700 15px/1 ui-monospace,"JetBrains Mono",Menlo,monospace;letter-spacing:.08em;text-decoration:none;color:var(--text)}
 .brand b{color:var(--accent)}
 h1{font-size:40px;line-height:1.1;margin:28px 0 8px;letter-spacing:-.01em}
 h2{font-size:21px;margin:44px 0 10px}
